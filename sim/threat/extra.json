@@ -1,0 +1,34 @@
+{
+ "matrix": {
+  "rows": [
+   [
+    "ISR drone",
+    "Night moves, canopy, EMCON, IR discipline",
+    "Hear, then see: air guards by sector",
+    "Keep moving, open interval, SALUTE report",
+    "Expect IDF; weigh alternate route or pace"
+   ],
+   [
+    "Attack drone",
+    "Dispersion, speed, signature discipline",
+    "Alert on the net + clock direction",
+    "SOP drill; hold interval; self-defense, clear line",
+    "2nd drone watch; designated pickup; TCCC; mark UXO"
+   ],
+   [
+    "Artillery",
+    "No long halts; avoid choke points",
+    "Tracked = expect fires; call INCOMING",
+    "In it: drive out. Short of it: halt or go around",
+    "Rally, account, concussion checks, report"
+   ],
+   [
+    "Ambush",
+    "Alternate routes; no bunching at bridges",
+    "Scan tree lines; PID; watch for civilians",
+    "In kill zone: drive out. Others: halt short, suppress",
+    "ACC leads out; link up; 360; ACE/LACE; TCCC; 9-line"
+   ]
+  ]
+ }
+}

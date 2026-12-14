@@ -1,0 +1,659 @@
+{
+ "scenes": [
+  {
+   "id": "title",
+   "title": "Convoy Under Threat",
+   "kind": "info",
+   "narration": "This simulation follows a fictional convoy on a contested route at night. At each decision point, choose A, B or C before the recommended action appears. Your unit SOP, the ROE and your commander's guidance always govern.",
+   "onscreen": [
+    "Convoy Under Threat",
+    "Drones, artillery and ambush",
+    "Simulation: fictional scenario",
+    "Decision points: choose A, B or C",
+    "SOP, ROE and commander's guidance govern"
+   ],
+   "ref": "Simulation",
+   "sources": [
+    "Workflow scenario specification (fictional HAULER / ROUTE COPPER setting)"
+   ]
+  },
+  {
+   "id": "threat",
+   "title": "The Modern Threat",
+   "kind": "info",
+   "narration": "On today's battlefield, there are no administrative moves, and a logistics convoy is a priority target. The enemy uses a kill chain: an ISR drone finds you, the location goes to a shooter, and artillery or an attack drone strikes. In recent conflicts, that has often taken only minutes. Enemy EW can jam your radios and GPS, infantry teams wait at choke points, and drones or artillery can scatter mines on the road. A convoy that stops or bunches up hands the enemy one easy target.",
+   "onscreen": [
+    "ISR drones: find and track",
+    "Attack drones: FPV, one-way",
+    "Long-range artillery and rockets",
+    "EW: radio and GPS jamming",
+    "Ambush at choke points; mines on route",
+    "Stopped or bunched = one target"
+   ],
+   "ref": "FM 4-0 (2024); ATP 3-01.81; Army Sustainment",
+   "sources": [
+    "https://www.army.mil/article/286564/surviving_the_kill_web_adapting_army_sustainment_to_the_precision_strike_and_unmanned_threat_era",
+    "https://www.army.mil/article/286563",
+    "https://rusi.org/explore-our-research/publications/commentary/small-drones-shape-how-we-fight-british-army-ready-face-them",
+    "https://www.army.mil/article/263352/essential_training_sustainers_must_prepare_for_high_intensity_conflict",
+    "https://www.army.mil/article/282480/operations_change_the_armys_approach_to_sustainment",
+    "https://kyivindependent.com/analysis-how-ukraines-new-middle-strike-drone-campaign-aims-to-strangle-russian-logistics/"
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Plan Against the Threat",
+   "kind": "do",
+   "narration": "Survival starts before SP. Plan a primary route, an alternate with its own crossing, and bypasses around choke points, and vary your timing. Set interval and speed, or smaller march units, for dispersion, and pick rally points and halts under canopy, away from choke points. Plan CASEVAC and recovery assuming drones are watching, and name a pickup vehicle for each truck's crew. Coordinate with higher and the unit that owns the ground for route status, a QRF, fires, medical evacuation and C-UAS cover. Then rehearse the drills for drones, IDF, ambush and a disabled vehicle.",
+   "onscreen": [
+    "Alternate routes, bypasses; vary timing",
+    "Interval, speed, march units per SOP",
+    "Rally points and halts under canopy",
+    "CASEVAC + recovery plan, drone-aware",
+    "Coordinate: QRF, fires, MEDEVAC, C-UAS",
+    "Rehearse the battle drills"
+   ],
+   "ref": "ATP 4-01.45; FM 4-0; Unit SOP",
+   "sources": [
+    "https://www.army.mil/article/284102/beyond_the_convoy_adapting_army_transportation_doctrine_for_a_multidomain_battlefield",
+    "https://home.army.mil/wood/contact/publications/engr_mag/Rethinking-Survivability",
+    "https://www.alssa.mil/mttps/tco",
+    "https://warontherocks.com/2026/05/conflict-casevac-and-the-golden-hour-in-the-age-of-persistent-surveillance/",
+    "https://www.army.mil/article/293804/joint_interagency_task_force_401_publishes_counter_drone_handbook",
+    "https://www.army.mil/article/286564/surviving_the_kill_web_adapting_army_sustainment_to_the_precision_strike_and_unmanned_threat_era"
+   ]
+  },
+  {
+   "id": "signature",
+   "title": "Signature and Comms Discipline",
+   "kind": "do",
+   "narration": "Manage four signatures: light, noise, heat and electronic emissions. Driving blacked out hides you from the naked eye, but thermal drones see engine heat and enemy night vision sees IR lights, so use IR only per SOP, limit idling, keep halts short, and use canopy. Under EMCON, keep calls short and pre-formatted, and keep phones and smart devices off. Brief a PACE plan for jamming, a strip map for GPS jamming or spoofing, and actions on lost comms.",
+   "onscreen": [
+    "Light, noise, heat, emissions",
+    "Dark doesn't hide heat or IR light",
+    "IR only per SOP; limit idling",
+    "EMCON: short, pre-formatted calls",
+    "No phones or smart devices",
+    "PACE + strip map for jamming"
+   ],
+   "ref": "FM 4-0; ATP 3-01.81; Unit SOP",
+   "sources": [
+    "https://www.army.mil/article/284546/adapting_to_multi_domain_battlefield_developing_emissions_control_sop",
+    "https://taskandpurpose.com/tech-tactics/drone-guide-book/",
+    "https://militarnyi.com/en/articles/new-threat-fpv-drones-adapt-for-night-time-operations/",
+    "https://www.army.mil/article/282408/boredom_and_terror_fighting_at_night",
+    "https://www.army.mil/article/273510/lessons_learned_from_the_ukrainian_territorial_defense_forces_command_post_survivability"
+   ]
+  },
+  {
+   "id": "situation",
+   "title": "The Scenario",
+   "kind": "info",
+   "narration": "Here is the mission: HAULER moves about 40 kilometers along ROUTE COPPER at night, from LSA IRON, the start point, to FSA GRANITE, the release point. The route runs through farmland and tree lines, over one bridge, and around one village on a bypass. Enemy ISR drones are active, artillery and rockets can reach the route, and small infantry teams operate near it. Civilians may be near the village, so positive identification matters. Before SP, the CC briefs how to identify friendly drones, and the ROE and weapons control status set by higher.",
+   "onscreen": [
+    "Convoy HAULER: 8 vehicles",
+    "ROUTE COPPER, about 40 km",
+    "SP: LSA IRON",
+    "RP: FSA GRANITE",
+    "Enemy: drones, artillery, infantry",
+    "Civilians near village: PID first",
+    "Friendly drone ID + ROE briefed"
+   ],
+   "ref": "Simulation",
+   "sources": [
+    "Workflow scenario specification (fictional setting)",
+    "https://www.army.mil/article/288375/small_unmanned_aircraft_system_airspace_management_and_control"
+   ]
+  },
+  {
+   "id": "org",
+   "title": "Convoy Organization",
+   "kind": "info",
+   "narration": "HAULER is eight vehicles: lead security, five PLS and LMTV cargo trucks, a recovery vehicle, and trail security. Per this unit's SOP, the CC rides in vehicle one, in the lead serial, and the ACC with trail security, so one strike cannot get both leaders. Every vehicle covers a sky sector: the driver on NVDs watches the road, so the vehicle commander is the air guard, and gunners add eyes. There are no passengers, so every Soldier has a job.",
+   "onscreen": [
+    "Lead serial: CC, vehicle 1 (per SOP)",
+    "Trail security: ACC",
+    "5 cargo (PLS, LMTV) + 1 recovery",
+    "Sky sector per vehicle: VC or gunner",
+    "Driver on NVDs watches the road",
+    "No passengers: every Soldier has a job"
+   ],
+   "ref": "ATP 4-01.45; ATP 3-01.8; Unit SOP",
+   "sources": [
+    "https://www.army.mil/article/125012/train_as_we_fight_using_sustainment_vehicles_for_convoy_protection",
+    "https://armyintelligence.tpub.com/IS4401/Figure-19-Convoy-Under-Attack-27.htm",
+    "https://irp.fas.org/doddir/army/atp3-01-8.pdf",
+    "https://www.army.mil/article/264190/commentary_army_logistics_survivability_against_multidomain_threats"
+   ]
+  },
+  {
+   "id": "movement",
+   "title": "Movement Under NVDs",
+   "kind": "do",
+   "narration": "At H-hour, HAULER crosses the SP blacked out on NVDs, using IR only per SOP. Drivers hold the briefed interval and speed, set by SOP for NVD safety and dispersion, and watch the road for mines. Vehicle commanders and gunners scan both the ground and their sky sectors. At the bridge, trucks keep their interval, and nobody bunches up on the approaches. Any halt is short, dispersed and concealed, and only on the CC's order.",
+   "onscreen": [
+    "Blacked out on NVDs; IR per SOP",
+    "Interval + speed per SOP",
+    "Drivers: watch the road for mines",
+    "VC + gunner: ground AND sky",
+    "Bridge: keep interval, no bunching",
+    "Halts: short, dispersed, concealed"
+   ],
+   "ref": "ATP 4-01.45; Unit SOP",
+   "sources": [
+    "https://armyintelligence.tpub.com/IS4401/Figure-21-Select-Natural-Cover-29.htm",
+    "https://www.army.mil/article/284546/adapting_to_multi_domain_battlefield_developing_emissions_control_sop",
+    "https://taskandpurpose.com/tech-tactics/drone-guide-book/"
+   ]
+  },
+  {
+   "id": "isr",
+   "title": "Event 1: ISR Drone Overhead",
+   "kind": "info",
+   "narration": "At H+40, HAULER is about 15 kilometers along ROUTE COPPER. The air guard in vehicle three hears a drone, then picks out a small, unlit quadcopter under NVDs, and calls, UAS, ten o'clock high. The crew sends a short SALUTE report to the CC, and with the higher net jammed, the CC passes it on the PACE alternate. A drone following a convoy is the find step of the kill chain, so expect fires or an attack drone within minutes. It could also be friendly, so identify and report before anyone engages.",
+   "onscreen": [
+    "Heard, then seen: UAS, 10 o'clock high",
+    "SALUTE report: CC to higher",
+    "Net jammed: use the PACE alternate",
+    "Drone following: assume you're spotted",
+    "Expect fires within minutes",
+    "Identify and report before engaging"
+   ],
+   "ref": "ATP 3-01.81; Simulation",
+   "sources": [
+    "https://c4isrnet.com/unmanned/uas/2017/04/25/army-releases-counter-drone-training-document",
+    "https://media.defense.gov/2022/Mar/14/2002956786/-1/-1/1/SUAS%20IDENTIFICATION%20AND%20REPORTING%20GUIDE.PDF",
+    "https://www.army.mil/article/286563",
+    "https://www.army.mil/article/288375/small_unmanned_aircraft_system_airspace_management_and_control",
+    "https://www.army.mil/article/284546/adapting_to_multi_domain_battlefield_developing_emissions_control_sop"
+   ]
+  },
+  {
+   "id": "d1",
+   "title": "Decision Point 1: Unidentified Drone",
+   "kind": "info",
+   "narration": "The drone matches nothing briefed as friendly and stays with HAULER, so what should the CC do: A, halt so the gunners can shoot it down, B, keep moving, open the interval, and expect indirect fire, or C, halt under the nearest trees until it leaves? Recommended: B, keep moving, open the interval as NVD safety allows, warn everyone to expect indirect fire, and weigh the alternate route or a new pace before the bridge, where the enemy expects you. Once you are tracked, any halt, even under trees, is a fixed target, because canopy hides a halt only before you are seen.",
+   "onscreen": [
+    "Unidentified drone following HAULER",
+    "A. Halt and shoot it down",
+    "B. Keep moving, open interval, expect IDF",
+    "C. Halt under trees until it leaves"
+   ],
+   "decision": {
+    "prompt": "An unidentified drone, not briefed as friendly, is following HAULER. What should the CC do?",
+    "options": [
+     "Halt so the gunners can shoot it down",
+     "Keep moving, open the interval, and expect indirect fire",
+     "Halt under the nearest trees until it leaves"
+    ],
+    "recommended": "B",
+    "why": [
+     "Once tracked, halting, even under trees, makes a fixed target",
+     "Fires aim where you will be: weigh the alternate route or a new pace",
+     "Moving and dispersed is much harder to hit",
+     "Not attacking: engage only per the ROE, weapons control status and CC"
+    ]
+   },
+   "ref": "ATP 3-01.81; Unit SOP",
+   "sources": [
+    "https://c4isrnet.com/unmanned/uas/2017/04/25/army-releases-counter-drone-training-document",
+    "https://armyintelligence.tpub.com/IS4401/Figure-19-Convoy-Under-Attack-27.htm",
+    "https://www.army.mil/article/293804/joint_interagency_task_force_401_publishes_counter_drone_handbook",
+    "https://static.rusi.org/emergent-approaches-combined-arms-manoeuvre-ukraine-oct-25.pdf",
+    "https://www.army.mil/article/284102/beyond_the_convoy_adapting_army_transportation_doctrine_for_a_multidomain_battlefield"
+   ]
+  },
+  {
+   "id": "attack",
+   "title": "Event 2: Attack Drone Inbound",
+   "kind": "do",
+   "narration": "At H+48, the air guard in vehicle four hears a fast, high-pitched buzz and calls over the net, drone, drone, drone, two o'clock. Every driver speeds up as NVD safety allows and opens the interval, and nobody closes on vehicle four. In this scenario, vehicle five carries a C-UAS jammer, authorized before SP under higher's ROE and EW guidance, and its crew switches it on. The drone loses its link and crashes short of the road. Nobody approaches the wreck, which may still be armed, and the CC reports it as an explosive hazard. Air guards keep scanning, because a second drone often follows.",
+   "onscreen": [
+    "Alert on the net: DRONE x3 + direction",
+    "Speed up as NVDs allow, open interval",
+    "Nobody closes on the target vehicle",
+    "C-UAS: only if issued and authorized",
+    "Downed drone = explosive hazard",
+    "Watch for a second drone"
+   ],
+   "ref": "ATP 3-01.81; Unit SOP; ROE",
+   "sources": [
+    "https://www.army.mil/article/293423/reserve_soldiers_evaluate_c_suas_during_operation_sentinel_justice_26",
+    "https://www.army.mil/article/290246/fort_leonard_wood_soldiers_train_to_encounter_drones_in_combat_zones",
+    "https://www.militarytimes.com/news/your-army/2025/07/31/project-flytrap-shows-theres-no-silver-bullet-for-countering-drones/",
+    "https://kyivindependent.com/analysis-how-ukraines-new-middle-strike-drone-campaign-aims-to-strangle-russian-logistics/",
+    "https://home.army.mil/wood/contact/publications/cr_mag-2/Hard-to-Find-Hard-to-Kill-Foundational-Protection-in-a-Transparent-Battlefield"
+   ]
+  },
+  {
+   "id": "d2",
+   "title": "Decision Point 2: Attack Drone",
+   "kind": "info",
+   "narration": "Suppose the jammer fails, as it would against a fiber-optic drone, so what do the crews do: A, all stop and dismount in the open, B, close on vehicle four and mass fire, or C, vehicle four runs its SOP drill while the others hold interval? Recommended: C, vehicle four runs its rehearsed drill, and if hit, the crew drives out if able or bails out to cover away from the truck, while a gunner with a clear line of fire, never toward a friendly vehicle, may engage a diving FPV in self-defense under the ROE. Soldiers in the open and bunched trucks are easy targets, so the rest hold interval, expect a second drone, and only the designated vehicle comes for the crew.",
+   "onscreen": [
+    "FPV diving at vehicle 4, jammer fails",
+    "A. All stop, dismount in the open",
+    "B. Close on vehicle 4, mass fire",
+    "C. Vehicle 4 SOP drill; others hold interval"
+   ],
+   "decision": {
+    "prompt": "The FPV keeps diving at vehicle four and the jammer has no effect. What do the crews do?",
+    "options": [
+     "All vehicles stop and the crews dismount in the open",
+     "Close on vehicle four and mass fire",
+     "Vehicle four runs its SOP drill while the others hold interval"
+    ],
+    "recommended": "C",
+    "why": [
+     "Jamming does not stop every drone, such as fiber-optic FPVs",
+     "Stopping, dismounting in the open or closing up gives the enemy more targets",
+     "A diving FPV is a hostile act: self-defense, only with a clear line of fire",
+     "Expect a second drone: only the designated vehicle comes for the crew"
+    ]
+   },
+   "ref": "Unit SOP; ROE",
+   "sources": [
+    "https://www.militarytimes.com/news/your-army/2025/07/31/project-flytrap-shows-theres-no-silver-bullet-for-countering-drones/",
+    "https://www.kyivpost.com/post/51764",
+    "https://www.army.mil/article/293976/1st_cavalry_division_refines_counter_drone_tactics",
+    "https://kyivindependent.com/analysis-how-ukraines-new-middle-strike-drone-campaign-aims-to-strangle-russian-logistics/",
+    "CJCSI 3121.01B, Standing Rules of Engagement (unclassified self-defense provisions)"
+   ]
+  },
+  {
+   "id": "idf",
+   "title": "Event 3: Artillery Impacts",
+   "kind": "do",
+   "narration": "At H+55, with the drone still tracking HAULER, artillery rounds burst on both sides of the road mid-convoy. Crews call incoming, and drivers caught in the impacts speed up as NVD safety allows and drive out without stopping. Vehicles short of the impacts, and the lead if rounds land ahead, do not drive into them, but halt short, dispersed, or go around on order. Gunners get low, and nobody dismounts to shelter beside a truck. Because HAULER is dispersed, only vehicle five, a PLS, is disabled, and its crew, with no visible injuries, still needs a concussion check once safe. The CC's short report, with location, time, rounds and direction of fire, helps higher direct counterfire.",
+   "onscreen": [
+    "Call it: INCOMING",
+    "In it: drive out as NVDs allow, don't stop",
+    "Short of it: don't drive in; halt or go around",
+    "Gunners low; nobody shelters beside a truck",
+    "Near a blast: concussion check",
+    "Short IDF report: drives counterfire"
+   ],
+   "ref": "ATP 4-01.45; Unit SOP",
+   "sources": [
+    "https://armystudyguide.com/content/SMCT_CTT_Tasks/Skill_Level_1/0713263002-sl1-react-to-i.shtml",
+    "https://engineeringtraining.tpub.com/14235/Artillery-Or-Indirect-Fire-84.html",
+    "https://www.trngcmd.marines.mil/Portals/207/Docs/TBS/MCRP%204-11-3f%20Convoy%20Operations%20Handbook.pdf",
+    "https://www.trngcmd.marines.mil/Portals/207/Docs/TBS/Combat%20Reports%20Decision%20Exercise-TBS%20Smart%20Pack%20for%20Combat%20Reports%20v4%20B2H0383-DM.docx",
+    "https://warontherocks.com/2026/05/conflict-casevac-and-the-golden-hour-in-the-age-of-persistent-surveillance/",
+    "DoD and Army blast-exposure and concussion screening policy (instructor to cite the current version)"
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Decision Point 3: Disabled Vehicle",
+   "kind": "info",
+   "narration": "Vehicle five is disabled in the impact area, so what next: A, the crew grabs weapons and sensitive items for a fast pickup, B, the recovery vehicle drives in now to tow it out, or C, the convoy halts to secure it until the shelling stops? Recommended: A, the crew takes weapons, NVDs and sensitive items and zeroizes the radios per SOP, the designated pickup vehicle loads them in seconds, and at the rally point the CC decides on recovery or denial per SOP and higher's guidance. The impact area is still watched, and a pickup takes seconds, while a recovery vehicle hooking up sits for minutes as a fixed, priority target.",
+   "onscreen": [
+    "Vehicle 5 disabled; no visible injuries",
+    "A. Crew + SIs out by fast pickup",
+    "B. Recovery vehicle drives in to tow",
+    "C. Halt and secure vehicle 5"
+   ],
+   "decision": {
+    "prompt": "Vehicle five is disabled in the impact area, with no visible injuries to its crew. What happens next?",
+    "options": [
+     "The crew grabs weapons and sensitive items for a fast pickup",
+     "The recovery vehicle drives in now to tow vehicle five out",
+     "The convoy halts to secure vehicle five until the shelling stops"
+    ],
+    "recommended": "A",
+    "why": [
+     "The impact area is still observed: expect more fires",
+     "A pickup takes seconds; a tow hook-up takes minutes",
+     "People and sensitive items first; zeroize radios per SOP",
+     "Tow, later recovery or denial: CC per SOP and higher's guidance"
+    ]
+   },
+   "ref": "ATP 4-31; ATP 4-01.45; Unit SOP",
+   "sources": [
+    "https://www.scribd.com/doc/293034271/Convoy-Leader-Training-Handbook",
+    "https://www.marines.mil/Portals/1/Publications/MCRP%203-40E.1%20(SECURED).pdf",
+    "https://www.army.mil/article/171032/recovery_redo",
+    "https://kyivindependent.com/analysis-how-ukraines-new-middle-strike-drone-campaign-aims-to-strangle-russian-logistics/",
+    "https://www.usar.army.mil/Portals/98/Documents/Publications/PAMS/Convoy%20Commanders%20Guide.pdf"
+   ]
+  },
+  {
+   "id": "ambush",
+   "title": "Event 4: Ambush at the Bridge",
+   "kind": "do",
+   "narration": "At H+80, as the lead crosses the bridge, machine guns open fire from the far tree line. Vehicles one and two, in the kill zone, return fire and drive through, while the rest halt short, dispersed, not bunched where drones and guns can find them. Gunners outside the kill zone suppress positively identified enemy per the ROE, only with a clear line of fire, never over or past friendly vehicles. The CC, fighting through in vehicle one, reports the contact, while the ACC, as briefed, leads the halted element out by the alternate route and crossing to the link-up rally point. In vehicle two, the wounded assistant driver puts on his own tourniquet on the move, because under fire, a tourniquet for life-threatening limb bleeding is the only treatment. In any ambush, if the road is open, drive out; if stopped, return heavy fire at once and fight out.",
+   "onscreen": [
+    "In the kill zone: return fire, drive out",
+    "Not in it yet: halt short, dispersed",
+    "Suppress per ROE: PID, clear line of fire",
+    "CC reports; ACC leads the halted element",
+    "Link up at the rally point",
+    "Under fire: tourniquet is the only care",
+    "Open road? Drive out. Stopped? Fight out"
+   ],
+   "ref": "ATP 4-01.45; ATP 3-21.8; ATP 4-02.11",
+   "sources": [
+    "https://armymilitarypolice.tpub.com/mp1031b/Defensive-Tactics-Contd-74.htm",
+    "https://www.elon.edu/assets/docs/rotc/COMMON_BATTLE_DRILLS_FOR_ALL_INFANTRY_UNITS.pdf",
+    "https://www.globalsecurity.org/military/library/report/call/call_97-14_ntcart5.htm",
+    "https://www.fmtbneast.marines.mil/Portals/237/Docs/Student%20Materials/TCCC%20Guidelines.pdf",
+    "https://www.globalsecurity.org/military/library/policy/army/fm/21-75/Ch6.htm"
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Decision Point 4: Blocked Kill Zone",
+   "kind": "info",
+   "narration": "Now change one fact: vehicle two stalls on the bridge, partly blocking it, so what does its crew do: A, stay in the cab for recovery, B, dismount away from the enemy with the casualty and get off the bridge, or C, wait for the trucks behind to push it clear? Recommended: B, dismount away from the enemy with the wounded assistant driver, watch for the bridge edge and mines, get off the bridge to cover, and return fire until picked up under covering fire per SOP. A bridge is a likely pre-planned target, a stalled truck is a fixed one, and more trucks on it mean more targets and a fully blocked road.",
+   "onscreen": [
+    "Vehicle 2 stalls on the bridge",
+    "A. Stay in the cab for recovery",
+    "B. Dismount away with casualty, off bridge",
+    "C. Trucks behind push it clear"
+   ],
+   "decision": {
+    "prompt": "Vehicle two stalls on the bridge, partly blocking it, with its crew and a casualty in the kill zone. What do they do?",
+    "options": [
+     "Stay in the cab and wait for recovery",
+     "Dismount away from the enemy with the casualty and get off the bridge",
+     "Wait for the trucks behind to push vehicle two clear"
+    ],
+    "recommended": "B",
+    "why": [
+     "A stalled truck on a bridge is a pre-planned target",
+     "More trucks on the bridge means more targets and a blocked road",
+     "Nobody is left behind: the crew brings the casualty",
+     "Fire superiority first, then people, then the truck"
+    ]
+   },
+   "ref": "ATP 4-01.45; ATP 3-21.8; Unit SOP",
+   "sources": [
+    "https://armytransportation.tpub.com/TR10098/TR100980054.htm",
+    "https://armymilitarypolice.tpub.com/mp1007c/Ambush-57.htm",
+    "https://apps.dtic.mil/sti/pdfs/ADA592921.pdf",
+    "https://www.army.mil/article/171032/recovery_redo"
+   ]
+  },
+  {
+   "id": "consolidate",
+   "title": "Consolidate and Reorganize",
+   "kind": "do",
+   "narration": "After link-up at the rally point beyond the river, HAULER sets 360 security, dispersed under canopy, with air guards up. Leaders account for every Soldier, weapon, NVD and sensitive item, and the ACC collects ACE or LACE reports face to face. The CLS treats the wounded assistant driver, and vehicle five's crew are flagged for a concussion check. The CC sends a 9-line MEDEVAC request, but air evacuation may not come, so HAULER plans to carry the casualty in its own vehicle, with continued care, to the evacuation point set by higher. The CC reports the contact, the casualty, vehicle five's location and convoy status, then with higher decides to continue or abort, without lingering at a watched rally point.",
+   "onscreen": [
+    "360 security, dispersed, concealed",
+    "Account: people, weapons, SIs",
+    "ACE/LACE to the ACC, face to face",
+    "Blast-exposed crew: concussion check",
+    "TCCC, 9-line, CASEVAC in own vehicle",
+    "Report: contact, casualty, vehicle 5",
+    "Don't linger: continue or abort"
+   ],
+   "ref": "ATP 3-21.8; ATP 4-02.11; ATP 4-02.2; Unit SOP",
+   "sources": [
+    "https://brainscape.com/flashcards/blc-basics-5978464/packs/9100019",
+    "https://www.army.mil/article/291504/medcoe_publishes_atp_4_02_11_casualty_response_tactical_combat_casualty_care_and_first_aid",
+    "https://www.jsomonline.com/Flipbook/RMHB/files/basic-html/page239.html",
+    "https://warontherocks.com/2026/05/conflict-casevac-and-the-golden-hour-in-the-age-of-persistent-surveillance/",
+    "https://www.slideshare.net/slideshow/convoy-leadertraininghandbook/28029592"
+   ]
+  },
+  {
+   "id": "lessons",
+   "title": "Lessons From Today's Battlefield",
+   "kind": "info",
+   "narration": "From recent conflicts: assume you are always watched. Disperse, keep moving, keep halts short and concealed, and vary routes and timing. No single device is a silver bullet, so layer your defenses and rehearse until the drills are automatic.",
+   "onscreen": [
+    "Assume you are watched",
+    "Disperse; keep moving",
+    "Short halts, concealed from above",
+    "Vary routes and timing",
+    "No single device is a silver bullet",
+    "Layer defenses; rehearse drills"
+   ],
+   "ref": "FM 4-0; Army Sustainment; MWI",
+   "sources": [
+    "https://mwi.westpoint.edu/the-primacy-of-passive-air-defense/",
+    "https://www.army.mil/article/286564/surviving_the_kill_web_adapting_army_sustainment_to_the_precision_strike_and_unmanned_threat_era",
+    "https://www.army.mil/article/284102/beyond_the_convoy_adapting_army_transportation_doctrine_for_a_multidomain_battlefield",
+    "https://united24media.com/world/us-military-fits-hmmwvs-and-hemtt-trucks-with-ukraine-style-anti-drone-cages-22614",
+    "https://www.army.mil/article/291361"
+   ]
+  },
+  {
+   "id": "matrix",
+   "title": "Threat Matrix",
+   "kind": "info",
+   "narration": "Here is the lesson on one page. ISR drone: conceal, report, and keep moving. Attack drone: disperse, alert, and run the drill. Artillery: drive out, never in, then rally and report. Ambush: leave the kill zone, suppress per the ROE, and rally.",
+   "onscreen": [
+    "ISR drone: conceal, report, keep moving",
+    "Attack drone: disperse, alert, SOP drill",
+    "Artillery: drive out, never in; rally",
+    "Ambush: leave kill zone, suppress, rally"
+   ],
+   "ref": "Summary",
+   "sources": [
+    "https://www.army.mil/article/293804/joint_interagency_task_force_401_publishes_counter_drone_handbook",
+    "https://www.alssa.mil/mttps/tco"
+   ]
+  },
+  {
+   "id": "q1",
+   "title": "Knowledge Check 1",
+   "kind": "info",
+   "narration": "An unidentified drone is following your convoy, so what should you assume: A, it is only watching and poses no threat, B, you are likely spotted and fires may follow within minutes, or C, it is friendly unless it attacks? Answer: B, assume you are spotted, expect fires within minutes, and report it.",
+   "onscreen": [
+    "Unknown drone following: what do you assume?",
+    "A. Only watching, no threat",
+    "B. Spotted; fires may follow in minutes",
+    "C. Friendly unless it attacks"
+   ],
+   "quiz": {
+    "question": "An unidentified drone is following your convoy. What should you assume?",
+    "choices": [
+     "It is only watching and poses no threat",
+     "You are likely spotted, and fires may follow within minutes",
+     "It is friendly unless it attacks"
+    ],
+    "answer": "B"
+   },
+   "ref": "ATP 3-01.81",
+   "sources": [
+    "https://c4isrnet.com/unmanned/uas/2017/04/25/army-releases-counter-drone-training-document"
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Knowledge Check 2",
+   "kind": "info",
+   "narration": "Artillery rounds land around your truck mid-convoy, so what do you do: A, drive out without stopping, B, halt and take cover beside the truck, or C, close up the interval to stay together? Answer: A, drive out without stopping, as NVD safety allows, then rally, account and report.",
+   "onscreen": [
+    "Rounds land around your truck. Now?",
+    "A. Drive out without stopping",
+    "B. Halt, take cover beside the truck",
+    "C. Close up the interval"
+   ],
+   "quiz": {
+    "question": "Artillery rounds land around your truck in the middle of the convoy. What do you do?",
+    "choices": [
+     "Drive out without stopping",
+     "Halt and take cover beside the truck",
+     "Close up the interval to stay together"
+    ],
+    "answer": "A"
+   },
+   "ref": "ATP 4-01.45; Unit SOP",
+   "sources": [
+    "https://armystudyguide.com/content/SMCT_CTT_Tasks/Skill_Level_1/0713263002-sl1-react-to-i.shtml",
+    "https://engineeringtraining.tpub.com/14235/Artillery-Or-Indirect-Fire-84.html"
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Knowledge Check 3",
+   "kind": "info",
+   "narration": "Why can't a jammer be your only defense against attack drones: A, jammers work only in daylight, B, jammers stop only fixed-wing drones, or C, some drones, like fiber-optic FPVs, ignore jamming? Answer: C, so you still need dispersion, movement, passive measures and rehearsed drills.",
+   "onscreen": [
+    "Why isn't a jammer enough?",
+    "A. Only work in daylight",
+    "B. Only stop fixed-wing drones",
+    "C. Some drones ignore jamming"
+   ],
+   "quiz": {
+    "question": "Why can't a jammer be your only defense against attack drones?",
+    "choices": [
+     "Jammers work only in daylight",
+     "Jammers stop only fixed-wing drones",
+     "Some drones, like fiber-optic FPVs, ignore jamming"
+    ],
+    "answer": "C"
+   },
+   "ref": "ATP 3-01.81",
+   "sources": [
+    "https://www.militarytimes.com/news/your-army/2025/07/31/project-flytrap-shows-theres-no-silver-bullet-for-countering-drones/"
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Knowledge Check 4",
+   "kind": "info",
+   "narration": "Vehicles one and two are in a kill zone at the bridge, and the road is open, so what do the vehicles behind do: A, close up behind the lead, B, dismount and assault the bridge, or C, halt short, dispersed, and suppress per the ROE? Answer: C, halt short, dispersed, and suppress with a clear line of fire until ordered to move, unless your SOP pushes everyone through an open kill zone.",
+   "onscreen": [
+    "Lead in kill zone, road open. Vehicles behind?",
+    "A. Close up behind the lead",
+    "B. Dismount and assault the bridge",
+    "C. Halt short, dispersed; suppress"
+   ],
+   "quiz": {
+    "question": "Vehicles one and two are in a kill zone at the bridge, and the road is open. What do the vehicles behind do?",
+    "choices": [
+     "Close up behind the lead",
+     "Dismount and assault the bridge",
+     "Halt short, dispersed, and suppress per the ROE"
+    ],
+    "answer": "C"
+   },
+   "ref": "ATP 4-01.45; Unit SOP",
+   "sources": [
+    "https://armymilitarypolice.tpub.com/mp1031b/Defensive-Tactics-Contd-74.htm"
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Knowledge Check 5",
+   "kind": "info",
+   "narration": "In TCCC care under fire, what comes first: A, return fire and get out of the kill zone, B, a full head-to-toe assessment, or C, the 9-line MEDEVAC request? Answer: A, win the fight or get out of the kill zone, and under fire the only treatment is a tourniquet for life-threatening limb bleeding.",
+   "onscreen": [
+    "Care under fire: what comes first?",
+    "A. Return fire, get out of the kill zone",
+    "B. Full head-to-toe assessment",
+    "C. The 9-line MEDEVAC request"
+   ],
+   "quiz": {
+    "question": "In TCCC care under fire, what comes first?",
+    "choices": [
+     "Return fire and get out of the kill zone",
+     "A full head-to-toe assessment",
+     "The 9-line MEDEVAC request"
+    ],
+    "answer": "A"
+   },
+   "ref": "ATP 4-02.11; TCCC Guidelines",
+   "sources": [
+    "https://www.fmtbneast.marines.mil/Portals/237/Docs/Student%20Materials/TCCC%20Guidelines.pdf",
+    "https://www.army.mil/article/291504/medcoe_publishes_atp_4_02_11_casualty_response_tactical_combat_casualty_care_and_first_aid"
+   ]
+  },
+  {
+   "id": "q6",
+   "title": "Knowledge Check 6",
+   "kind": "info",
+   "narration": "Who decides whether your gunners may engage a drone that is not attacking you: A, any gunner who thinks it is hostile, B, the CC, applying higher's ROE and weapons control status, or C, the air guard who spots it? Answer: B, since friendly drones share the sky, but a drone attacking you is a hostile act, and the ROE preserve self-defense, so know yours before SP.",
+   "onscreen": [
+    "Drone not attacking: who OKs engaging?",
+    "A. A gunner who thinks it's hostile",
+    "B. The CC, per the ROE from higher",
+    "C. The air guard who spots it"
+   ],
+   "quiz": {
+    "question": "Who decides whether your gunners may engage a drone that is not attacking you?",
+    "choices": [
+     "Any gunner who thinks it is hostile",
+     "The CC, applying higher's ROE and weapons control status",
+     "The air guard who spots it"
+    ],
+    "answer": "B"
+   },
+   "ref": "ATP 3-01.81; ROE",
+   "sources": [
+    "https://www.army.mil/article/288375/small_unmanned_aircraft_system_airspace_management_and_control",
+    "https://www.army.mil/article/293976/1st_cavalry_division_refines_counter_drone_tactics",
+    "CJCSI 3121.01B, Standing Rules of Engagement (unclassified self-defense provisions)"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "Recap",
+   "kind": "info",
+   "narration": "To recap: assume you are watched, plan before SP, and manage your signature. Report drones and keep moving. Under artillery, drive out, never in. In an ambush, leave the kill zone, suppress per the ROE, and break contact. Then consolidate, treat casualties, and report.",
+   "onscreen": [
+    "Assume you are always watched",
+    "Plan for the threat before SP",
+    "Drone: report it, keep moving",
+    "IDF: drive out, never in",
+    "Ambush: leave the kill zone, suppress",
+    "Consolidate: secure, account, treat"
+   ],
+   "ref": "Summary",
+   "sources": [
+    "Synthesis of the sources cited in the preceding scenes"
+   ]
+  },
+  {
+   "id": "end",
+   "title": "References",
+   "kind": "info",
+   "narration": "This was a simulation for training. Always follow current doctrine, your unit SOP, the ROE and your commander's guidance. Disperse, keep moving, report, and bring everyone home.",
+   "onscreen": [
+    "ATP 4-01.45, Tactical Convoy Operations",
+    "ATP 3-01.81, Counter-UAS Operations",
+    "FM 4-0, Sustainment Operations",
+    "ATP 3-21.8, Infantry Platoon and Squad",
+    "ATP 4-02.11, Casualty Response and TCCC",
+    "ATP 4-02.2, Medical Evacuation",
+    "ATP 4-31, Ground Equipment BDAR and Recovery"
+   ],
+   "ref": "References",
+   "sources": [
+    "https://www.alssa.mil/mttps/tco",
+    "https://soldiersystems.net/2025/05/30/us-army-publishes-atp-3-01-81-counter-unmanned-aircraft-system-c-uas-operations/",
+    "https://www.army.mil/article/282480/operations_change_the_armys_approach_to_sustainment",
+    "https://www.army.mil/article/291504/medcoe_publishes_atp_4_02_11_casualty_response_tactical_combat_casualty_care_and_first_aid",
+    "https://www.marines.mil/Portals/1/Publications/MCRP%203-40E.1%20(SECURED).pdf"
+   ]
+  }
+ ],
+ "caveats_for_instructor": [
+  "These notes are for instructors only. Keep them out of the rendered video and any public notes page.",
+  "Length and structure: there are 26 scenes, and all ids are unchanged. One scene moved: 'situation' now comes before 'org' (plan, signature, situation, org, movement), so the class hears the mission before the task organization. make_scenes.py follows script order and the renderers are keyed by id, so nothing else changes. The narration is about 2,070 words. A test run of a copy of sim/threat/make_scenes.py on this script produced 27 scenes (the quiz intro is added) and 2,091 words, with no errors. At the roughly 156 words per minute measured on the earlier convoy video, plus the 5-second decision holds, 4-second quiz holds and scene lead-in and tail, expect about 14.5 to 15 minutes. Acronyms read letter by letter (CC, ROE) make it run longer, so time one real render before you lock the script. If it runs past 15 minutes, trim the ambush, d2 and consolidate narration first. The question sentences at the decision points run 45 to 51 words, so listen to how they pace in TTS.",
+  "Doctrine verification: the current texts of ATP 3-01.81 (2025), ATP 4-01.45 (2021, with a 2025 draft pending), FM 4-0 (2024), ATP 3-21.8 (2024), ATP 4-02.11 (which MEDCoE reports was published in March 2026, superseding TC 4-02.1), ATP 4-02.2 and ATP 4-31 (2025) were not opened. Confirm the current editions on armypubs before class. The drill steps come from older editions, reproductions of task 071-326-3002, legacy convoy manuals and lessons-learned articles. All four recommended answers are syntheses, not quoted drills. The SMCT task number has been taken out of the idf and q2 refs until someone checks it against the current STP 21-1. Have an SME check every recommended answer against the current publications and the unit SOP.",
+  "Decision points 2 and 4 are 'what if' variations ('Suppose the jammer fails', 'Now change one fact'), because the event scenes before them already show HAULER doing the right thing. Tell the class this so they don't think the scenario contradicts itself.",
+  "Inbound FPV drill (d2): public doctrine has not settled what the targeted vehicle should do (keep driving, maneuver, or stop and dismount), and evidence from the battlefield points both ways. The video gives only the outline: run the rehearsed SOP drill, and if hit, drive out if able or bail out to cover away from the truck, not into open ground. The others hold interval, and only the designated vehicle comes for the crew. Before class, the unit must define the full drill: the alert word, driver actions (for example speed changes or using tree cover, within NVD safety limits), when crews dismount and which way they go, who comes for a struck crew, and who may use C-UAS devices.",
+  "ROE and self-defense: q6 now asks only about a drone that is NOT attacking. Engaging that drone depends on the ROE and weapons control status from higher, applied by the CC, because friendly UAS share the airspace. d2 and q6 both say that a drone diving on a vehicle is a hostile act and that self-defense under the ROE applies. Brief the actual ROE: how hostile act and hostile intent are defined, who can declare a drone hostile, the weapons control status, and how friendly UAS are identified. Small arms have a low chance of hitting a small drone, so teach them as a last resort, with a clear line of fire, never toward or over friendly vehicles, and with surface danger and fratricide in mind. Civilians near the village bypass raise the PID standard. The CJCSI 3121.01B citation covers only the unclassified self-defense principles.",
+  "C-UAS jammer: the jammer now rides on vehicle five, next to the target (vehicle four), instead of trail security. At open-column interval, a handheld or vehicle jammer on vehicle eight would be several hundred meters back and realistically could not protect vehicle four. Authority to use it comes before SP from higher's ROE and EW and spectrum guidance. The CC does not grant it on the spot. Many USAR transportation units have no jammer. If yours has none, say so in class and stress passive measures and reporting. The successful jam is illustrative. Jamming has no effect on fiber-optic drones, a jammer is an emitter that breaks EMCON and can be located, and it must be deconflicted with friendly radios and GPS. The video names no device, range or frequency. When vehicle five is disabled in d3, its jammer is one of the sensitive items to cross-load.",
+  "Timeline: the sequence (ISR drone at H+40, FPV at H+48, artillery at H+55) is fictional and compressed. The idf scene now says 'with the drone still tracking HAULER' instead of 'fifteen minutes after'. Public sensor-to-shooter figures (about 3 to 5 minutes when the system works, about 30 otherwise) come from RUSI and press reporting, not U.S. doctrine, so the narration says only 'within minutes'. Figures from Ukraine are deliberately kept qualitative.",
+  "Speed and NVDs: every speed increase in the narration is now qualified with 'as NVD safety allows' (d1, attack, idf, q2). 'Drive out' in the ambush and d2 names the drill, and the same NVD limits still apply, so brief that point. The video gives no interval or speed numbers. The legacy figures (15 to more than 100 m) predate thermal ISR. Give the SOP numbers in class and tie them to the unit's NVG videos on not overdriving the goggles.",
+  "IDF drill: vehicles caught in the impacts drive out forward. Vehicles short of the impacts, and the lead if rounds land ahead, do not drive into them. They halt short, dispersed, or go around on order. This follows legacy convoy guidance ('drive out, or around it if rounds are ahead'). The village bypass lies beyond the bridge, so it is no longer named in the idf scene; the 'alternate route' is the one planned before SP. The CC's IDF report is framed as feeding counterfire and warning other units.",
+  "Blast exposure: vehicle five's crew has no visible injuries but gets a concussion check, and consolidate flags them. Follow the current DoD and Army blast-exposure and mild TBI screening policy. The video gives no distances or protocol details, so cite the current policy in class.",
+  "Leader positions and the ACC: following the scenario setting, the CC rides in vehicle one in the lead serial, and the ACC rides with trail security. In the ambush, that puts the CC in the kill zone, unable to see the trail, so the ACC, as briefed, leads the halted element out by the alternate route and its crossing, and the ACC collects the ACE and LACE reports at consolidation. Doctrine places the CC where they can best control the convoy, which makes a good discussion question: is the lead vehicle the right place? Confirm leader positions, the order of succession and the rules for splitting and link-up against the unit SOP.",
+  "Ambush: the vehicles not yet in the kill zone halt short, dispersed and not bunched on the approach, because a halted element is a drone and IDF target. This older 'halt short' rule comes from FM 55-30-era and MP material, so check it against ATP 4-01.45 (2021). q4 now accepts that some SOPs push the whole convoy through an open kill zone. Whether gun trucks enter the kill zone or stay outside to support by fire is an SOP choice and a good discussion question. The near and far distinction (hand grenade range, ATP 3-21.8 drills) is no longer in the narration. The video teaches 'if the road is open, drive out; if stopped, return heavy fire at once and fight out'. Cover near and far for dismounted crews in class. ROUTE COPPER still has its single bridge, and the planned alternate route has its own crossing off ROUTE COPPER. After d1, the CC weighed the alternate but kept to the bridge route. Use that as a discussion question: what did that choice cost?",
+  "Casualty care: the only casualty is the assistant driver in vehicle two, who applies his own tourniquet under fire. Keep the depiction non-graphic, for example an icon or a mannequin. The line 'under fire, a tourniquet for life-threatening limb bleeding is the only treatment' simplifies care under fire. Check the exact wording in the current TCCC guidelines and ATP 4-02.11. In d4 the crew brings the casualty, so nobody is left behind. The 9-line uses placeholders. MEDEVAC precedence time windows are left out because sources disagree (Urgent within 1 hour or within 2 hours), so check the current ATP 4-02.2. Air MEDEVAC may be restricted in LSCO, so HAULER plans to move the casualty in its own vehicle, with care en route, to the evacuation point or AXP that higher sets. The real CASEVAC plan and AXP come from higher.",
+  "Disabled vehicle (d3): the designated pickup vehicle is deliberately not named. It might be a vehicle ahead, or one held short of the impact area, and if the SOP says so, the crew may move on foot to it. Assign it in the SOP or the brief. The crew zeroizes radios per SOP. Who authorizes leaving or denying a vehicle, and destroying COMSEC or sensitive items, is set by SOP, commander authority and higher's guidance; crews do not decide it alone. In this story vehicle five is left for later recovery, its location goes to higher at consolidation, and HAULER continues with seven vehicles. The 2025 ATP 4-31 is titled 'Ground Equipment Battle Damage Assessment, Repair, and Recovery', and the end card shortens it to 'Ground Equipment BDAR and Recovery'.",
+  "Air guards and crew size: a USAR PLS or LMTV usually carries two Soldiers. The driver on NVDs watches the road and never the sky. The vehicle commander is the air guard, and gunners add eyes. Rotate air guards at halts if crew size allows. Drivers also watch the road surface for scattered mines.",
+  "Signature: 'Driving blacked out' replaces the inaccurate 'NVDs hide you'. IR headlights, IR chemlights and IR markers, routine in COIN-era night convoys, show up in enemy night vision and drone cameras. The unit SOP must say which IR lights and markers are allowed and when.",
+  "Production, matrix: the matrix renderer reads SC.rows or TIMELINE.matrix, not the onscreen bullets. Updated rows for extra.json, each in the order [threat, avoid, detect, react, recover]: ['ISR drone', 'Night moves, canopy, EMCON, IR discipline', 'Hear, then see: air guards by sector', 'Keep moving, open interval, SALUTE report', 'Expect IDF; weigh alternate route or pace']; ['Attack drone', 'Dispersion, speed, signature discipline', 'Alert on the net + clock direction', 'SOP drill; hold interval; self-defense, clear line', '2nd drone watch; designated pickup; TCCC; mark UXO']; ['Artillery', 'No long halts; avoid choke points', 'Tracked = expect fires; call INCOMING', 'In it: drive out. Short of it: halt or go around', 'Rally, account, concussion checks, report']; ['Ambush', 'Alternate routes; no bunching at bridges', 'Scan tree lines; PID; watch for civilians', 'In kill zone: drive out. Others: halt short, suppress', 'ACC leads out; link up; 360; ACE/LACE; TCCC; 9-line'].",
+  "Production, renderers (sim/threat/body.part): (1) isr: change the label 'ENEMY ISR UAS' to 'UNIDENTIFIED UAS' to match d1, and remove the blinking droneLight() in the isr and attack POV shots (enemy drones usually fly dark), or make it a faint, steady glint. (2) isr, attack and idf: their map phases start the lead at 780, 860 and 820 on ROUTEP, at or past BRIDGE_D (about 800), so HAULER appears at or across the bridge before H+80. Draw a pre-bridge map (terrain and road only, with no river, bridge or village), or cap the lead below BRIDGE_D - 120. Move the idf rally flag from ROUTEP.at(1100) to a point short of the bridge. (3) attack: draw the jammer ring from vs[4] (vehicle 5) instead of vs[7], keep it a short ring or cone with no range label, and change the callout to 'C-UAS (IF ISSUED AND AUTHORIZED)'. Replace the impact() call for the jammed drone with a small static wreck marker tagged 'UXO: DO NOT APPROACH'. (4) idf: hold vs[5..7] short of the IMPACT AREA circle, or route them around it, instead of driving them through past vehicle 5. Change the callout to 'IN IT: DRIVE OUT · SHORT OF IT: DON'T DRIVE IN'. (5) ambush: pass {hide:[4]} to convoy() so vehicle 5 is not drawn. Draw no support-by-fire lines from vs[2] (an LMTV cargo truck). Draw vehicle 8's fire only after it moves to a flank position with a clear line, never over vehicles 3 to 7, and change the callout to 'SUPPORT BY FIRE (PER ROE, CLEAR LINE OF FIRE)'. Change the sAt(3) tag to 'ACC BREAKS CONTACT → LINK-UP RALLY POINT', draw the alternate route and its crossing from the halted element, and consider offsetting the halted vehicles to show dispersion. The sentence indices still line up: sentence 2 is the suppression sentence and sentence 3 is the CC/ACC sentence. (6) consolidate: draw 7 vehicles (skip i===4, or grey it out and tag it 'VEH 5 LEFT IN PLACE'). (7) The org renderer's CC label on vehicle 1 matches the narration. (8) The end card now has 7 lines (290 + 6 x 32 = 482 px), which still fits above the footer at 500. (9) The title narration no longer reads the title aloud, because the renderer's fixed text already shows it along with the simulation framing. (10) The decision options and 'why' lines were kept short so they fit the 430-px panel. Check that d2 and d4 render without overflow.",
+  "Pronunciation (sim/build_audio.py SAY list): add (r\"\\b360 security\\b\", \"three-sixty security\"), and add (r\"\\bFPVs\\b\", \"F-P-Vees\") before the FPV rule, because \\bFPV\\b does not match 'FPVs' in q3. The existing rules already cover IR, QRF, C-UAS, UAS, ISR, IDF, EW, EMCON, ROE, TCCC, MEDEVAC, CASEVAC, ACE, LACE, SALUTE, PACE, 9-line, LSA, FSA, the HAULER and route names, PLS, LMTV, NVD and NVDs, SOP, CC, ACC, CLS, SP and GPS. Listen for 'zeroizes' and 'H-hour'. The abbreviations SIs, PID, VC, BDAR and 'x3' appear only on screen, never in the narration. KZ and WCS have been removed from the on-screen text.",
+  "Sources: CALL 24-901 ('Surviving the Swarm') is CUI and was not used. Several sources are unofficial reproductions (armystudyguide, tpub, Scribd, SlideShare, Brainscape), and some Ukraine reporting comes from partisan outlets or the press. The JIATF 401 handbook and quick reference guide state that they are not doctrine. 'There are no administrative moves' is a theme of LSCO commentary, not a doctrinal rule. Every name in the scenario is fictional, and no real callsigns or frequencies appear. Still get an OPSEC review before posting the video publicly."
+ ]
+}
