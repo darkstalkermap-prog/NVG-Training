@@ -3,7 +3,7 @@
 import json, os, re
 D = os.path.dirname(os.path.abspath(__file__))
 RENDERERS = {'title', 'threat', 'plan', 'org', 'situation', 'movement', 'isr', 'attack', 'idf', 'ambush', 'consolidate',
-             'lessons', 'matrix', 'quizintro', 'summary', 'end'}
+             'lessons', 'matrix', 'quizintro', 'summary', 'end', 'signature'}
 script = json.load(open(os.path.join(D, 'script.json')))
 extra = json.load(open(os.path.join(D, 'extra.json'))) if os.path.exists(os.path.join(D, 'extra.json')) else {}
 def clean(t): return re.sub(r'\s+', ' ', t.replace('—', ', ').replace('–', '-')).strip()

@@ -1,1 +1,1189 @@
-window.TIMELINE = {"total": 251, "scenes": [{"id": "title", "type": "title", "kind": "info", "title": "TITLE", "ref": "ATP 4-01.45", "start": 0, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "threat", "type": "threat", "kind": "info", "title": "THREAT", "ref": "ATP 4-01.45", "start": 11, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "plan", "type": "plan", "kind": "info", "title": "PLAN", "ref": "ATP 4-01.45", "start": 22, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "org", "type": "org", "kind": "info", "title": "ORG", "ref": "ATP 4-01.45", "start": 33, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "situation", "type": "situation", "kind": "info", "title": "SITUATION", "ref": "ATP 4-01.45", "start": 44, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "movement", "type": "movement", "kind": "info", "title": "MOVEMENT", "ref": "ATP 4-01.45", "start": 55, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "isr", "type": "isr", "kind": "info", "title": "ISR", "ref": "ATP 4-01.45", "start": 66, "dur": 16, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "d1", "type": "decision", "kind": "info", "title": "D1", "ref": "ATP 4-01.45", "start": 82, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Question.", "start": 0.5, "dur": 3}, {"text": "Recommended: B.", "start": 7.5, "dur": 1.5}, {"text": "Why.", "start": 9.2, "dur": 1.5}], "dnum": 1, "prompt": "An enemy drone is orbiting over the convoy. What does the CC do?", "options": ["Halt and engage the drone with rifles", "Report, keep moving, open the interval, change pattern", "Pull into a tree line and wait"], "recommended": "B", "why": ["Stopping makes you a target", "Fires can follow within minutes"]}, {"id": "attack", "type": "attack", "kind": "info", "title": "ATTACK", "ref": "ATP 4-01.45", "start": 93, "dur": 16, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "d2", "type": "decision", "kind": "info", "title": "D2", "ref": "ATP 4-01.45", "start": 109, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Question.", "start": 0.5, "dur": 3}, {"text": "Recommended: B.", "start": 7.5, "dur": 1.5}, {"text": "Why.", "start": 9.2, "dur": 1.5}], "dnum": 2, "prompt": "An enemy drone is orbiting over the convoy. What does the CC do?", "options": ["Halt and engage the drone with rifles", "Report, keep moving, open the interval, change pattern", "Pull into a tree line and wait"], "recommended": "B", "why": ["Stopping makes you a target", "Fires can follow within minutes"]}, {"id": "idf", "type": "idf", "kind": "info", "title": "IDF", "ref": "ATP 4-01.45", "start": 120, "dur": 16, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "d3", "type": "decision", "kind": "info", "title": "D3", "ref": "ATP 4-01.45", "start": 136, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Question.", "start": 0.5, "dur": 3}, {"text": "Recommended: B.", "start": 7.5, "dur": 1.5}, {"text": "Why.", "start": 9.2, "dur": 1.5}], "dnum": 3, "prompt": "An enemy drone is orbiting over the convoy. What does the CC do?", "options": ["Halt and engage the drone with rifles", "Report, keep moving, open the interval, change pattern", "Pull into a tree line and wait"], "recommended": "B", "why": ["Stopping makes you a target", "Fires can follow within minutes"]}, {"id": "ambush", "type": "ambush", "kind": "info", "title": "AMBUSH", "ref": "ATP 4-01.45", "start": 147, "dur": 16, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "d4", "type": "decision", "kind": "info", "title": "D4", "ref": "ATP 4-01.45", "start": 163, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Question.", "start": 0.5, "dur": 3}, {"text": "Recommended: B.", "start": 7.5, "dur": 1.5}, {"text": "Why.", "start": 9.2, "dur": 1.5}], "dnum": 4, "prompt": "An enemy drone is orbiting over the convoy. What does the CC do?", "options": ["Halt and engage the drone with rifles", "Report, keep moving, open the interval, change pattern", "Pull into a tree line and wait"], "recommended": "B", "why": ["Stopping makes you a target", "Fires can follow within minutes"]}, {"id": "consolidate", "type": "consolidate", "kind": "info", "title": "CONSOLIDATE", "ref": "ATP 4-01.45", "start": 174, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "lessons", "type": "lessons", "kind": "info", "title": "LESSONS", "ref": "ATP 4-01.45", "start": 185, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "matrix", "type": "matrix", "kind": "info", "title": "MATRIX", "ref": "ATP 4-01.45", "start": 196, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}], "rows": [["ISR drone", "Signature discipline, night", "Air guards, sky sectors", "Report, keep moving", "Change route/timing"], ["Attack drone", "Dispersion, concealment", "Air guard call", "Speed, C-UAS per ROE", "Cross-load, TCCC"], ["Artillery", "Dispersion, short halts", "Spot report / flashes", "Drive out, rally", "ACE/LACE report"], ["Ambush", "Route recon, alternates", "Scan tree lines", "Drive through, SBF", "Consolidate, MEDEVAC"]]}, {"id": "quizintro", "type": "quizintro", "kind": "info", "title": "QUIZINTRO", "ref": "ATP 4-01.45", "start": 207, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "q1", "type": "quiz", "kind": "info", "title": "Q1", "ref": "ATP 4-01.45", "start": 218, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Q.", "start": 0.5, "dur": 3}, {"text": "Answer.", "start": 7.5, "dur": 1.5}], "num": 1, "of": 6, "question": "What is the first thing an air guard does on spotting a drone?", "choices": ["Shoot it", "Call it out with direction", "Ignore it"], "answer": "B"}, {"id": "summary", "type": "summary", "kind": "info", "title": "SUMMARY", "ref": "ATP 4-01.45", "start": 229, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}, {"id": "end", "type": "end", "kind": "info", "title": "END", "ref": "ATP 4-01.45", "start": 240, "dur": 11, "onscreen": ["Sample bullet one here", "Second sample bullet", "Third bullet text", "Fourth bullet"], "sentences": [{"text": "Sample sentence one.", "start": 0.5, "dur": 2.5}, {"text": "Sample two.", "start": 4, "dur": 2.5}, {"text": "Sample three.", "start": 8, "dur": 2.5}, {"text": "Four.", "start": 11, "dur": 2}]}]};
+// Generated by sim/build_audio.py - do not edit by hand.
+window.TIMELINE = {
+ "total": 859,
+ "scenes": [
+  {
+   "id": "title",
+   "type": "title",
+   "kind": "info",
+   "title": "Convoy Under Threat",
+   "ref": "Simulation",
+   "onscreen": [
+    "Convoy Under Threat",
+    "Drones, artillery and ambush",
+    "Simulation: fictional scenario",
+    "Decision points: choose A, B or C",
+    "SOP, ROE and commander's guidance govern"
+   ],
+   "start": 0.0,
+   "dur": 15.818,
+   "sentences": [
+    {
+     "text": "This simulation follows a fictional convoy on a contested route at night.",
+     "start": 0.5,
+     "dur": 4.289
+    },
+    {
+     "text": "At each decision point, choose A, B or C before the recommended action appears.",
+     "start": 5.089,
+     "dur": 5.103
+    },
+    {
+     "text": "Your unit SOP, the ROE and your commander's guidance always govern.",
+     "start": 10.492,
+     "dur": 4.426
+    }
+   ]
+  },
+  {
+   "id": "threat",
+   "type": "threat",
+   "kind": "info",
+   "title": "The Modern Threat",
+   "ref": "FM 4-0 (2024); ATP 3-01.81; Army Sustainment",
+   "onscreen": [
+    "ISR drones: find and track",
+    "Attack drones: FPV, one-way",
+    "Long-range artillery and rockets",
+    "EW: radio and GPS jamming",
+    "Ambush at choke points; mines on route",
+    "Stopped or bunched = one target"
+   ],
+   "start": 15.818,
+   "dur": 34.02,
+   "sentences": [
+    {
+     "text": "On today's battlefield, there are no administrative moves, and a logistics convoy is a priority target.",
+     "start": 0.5,
+     "dur": 6.245
+    },
+    {
+     "text": "The enemy uses a kill chain: an ISR drone finds you, the location goes to a shooter, and artillery or an attack drone strikes.",
+     "start": 7.045,
+     "dur": 8.473
+    },
+    {
+     "text": "In recent conflicts, that has often taken only minutes.",
+     "start": 15.818,
+     "dur": 3.338
+    },
+    {
+     "text": "Enemy EW can jam your radios and GPS, infantry teams wait at choke points, and drones or artillery can scatter mines on the road.",
+     "start": 19.457,
+     "dur": 9.278
+    },
+    {
+     "text": "A convoy that stops or bunches up hands the enemy one easy target.",
+     "start": 29.035,
+     "dur": 4.085
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "type": "plan",
+   "kind": "do",
+   "title": "Plan Against the Threat",
+   "ref": "ATP 4-01.45; FM 4-0; Unit SOP",
+   "onscreen": [
+    "Alternate routes, bypasses; vary timing",
+    "Interval, speed, march units per SOP",
+    "Rally points and halts under canopy",
+    "CASEVAC + recovery plan, drone-aware",
+    "Coordinate: QRF, fires, MEDEVAC, C-UAS",
+    "Rehearse the battle drills"
+   ],
+   "start": 49.838,
+   "dur": 38.52,
+   "sentences": [
+    {
+     "text": "Survival starts before SP.",
+     "start": 0.5,
+     "dur": 1.69
+    },
+    {
+     "text": "Plan a primary route, an alternate with its own crossing, and bypasses around choke points, and vary your timing.",
+     "start": 2.49,
+     "dur": 6.783
+    },
+    {
+     "text": "Set interval and speed, or smaller march units, for dispersion, and pick rally points and halts under canopy, away from choke points.",
+     "start": 9.573,
+     "dur": 7.915
+    },
+    {
+     "text": "Plan CASEVAC and recovery assuming drones are watching, and name a pickup vehicle for each truck's crew.",
+     "start": 17.787,
+     "dur": 5.976
+    },
+    {
+     "text": "Coordinate with higher and the unit that owns the ground for route status, a QRF, fires, medical evacuation and C-UAS cover.",
+     "start": 24.063,
+     "dur": 8.591
+    },
+    {
+     "text": "Then rehearse the drills for drones, IDF, ambush and a disabled vehicle.",
+     "start": 32.954,
+     "dur": 4.665
+    }
+   ]
+  },
+  {
+   "id": "signature",
+   "type": "signature",
+   "kind": "do",
+   "title": "Signature and Comms Discipline",
+   "ref": "FM 4-0; ATP 3-01.81; Unit SOP",
+   "onscreen": [
+    "Light, noise, heat, emissions",
+    "Dark doesn't hide heat or IR light",
+    "IR only per SOP; limit idling",
+    "EMCON: short, pre-formatted calls",
+    "No phones or smart devices",
+    "PACE + strip map for jamming"
+   ],
+   "start": 88.358,
+   "dur": 31.782,
+   "sentences": [
+    {
+     "text": "Manage four signatures: light, noise, heat and electronic emissions.",
+     "start": 0.5,
+     "dur": 4.235
+    },
+    {
+     "text": "Driving blacked out hides you from the naked eye, but thermal drones see engine heat and enemy night vision sees IR lights, so use IR only per SOP, limit idling, keep halts short, and use canopy.",
+     "start": 5.035,
+     "dur": 13.163
+    },
+    {
+     "text": "Under EMCON, keep calls short and pre-formatted, and keep phones and smart devices off.",
+     "start": 18.498,
+     "dur": 5.58
+    },
+    {
+     "text": "Brief a PACE plan for jamming, a strip map for GPS jamming or spoofing, and actions on lost comms.",
+     "start": 24.378,
+     "dur": 6.504
+    }
+   ]
+  },
+  {
+   "id": "situation",
+   "type": "situation",
+   "kind": "info",
+   "title": "The Scenario",
+   "ref": "Simulation",
+   "onscreen": [
+    "Convoy HAULER: 8 vehicles",
+    "ROUTE COPPER, about 40 km",
+    "SP: LSA IRON",
+    "RP: FSA GRANITE",
+    "Enemy: drones, artillery, infantry",
+    "Civilians near village: PID first",
+    "Friendly drone ID + ROE briefed"
+   ],
+   "start": 120.139,
+   "dur": 37.265,
+   "sentences": [
+    {
+     "text": "Here is the mission: HAULER moves about 40 kilometers along ROUTE COPPER at night, from LSA IRON, the start point, to FSA GRANITE, the release point.",
+     "start": 0.5,
+     "dur": 9.257
+    },
+    {
+     "text": "The route runs through farmland and tree lines, over one bridge, and around one village on a bypass.",
+     "start": 10.057,
+     "dur": 6.046
+    },
+    {
+     "text": "Enemy ISR drones are active, artillery and rockets can reach the route, and small infantry teams operate near it.",
+     "start": 16.403,
+     "dur": 7.278
+    },
+    {
+     "text": "Civilians may be near the village, so positive identification matters.",
+     "start": 23.981,
+     "dur": 4.218
+    },
+    {
+     "text": "Before SP, the CC briefs how to identify friendly drones, and the ROE and weapons control status set by higher.",
+     "start": 28.499,
+     "dur": 7.866
+    }
+   ]
+  },
+  {
+   "id": "org",
+   "type": "org",
+   "kind": "info",
+   "title": "Convoy Organization",
+   "ref": "ATP 4-01.45; ATP 3-01.8; Unit SOP",
+   "onscreen": [
+    "Lead serial: CC, vehicle 1 (per SOP)",
+    "Trail security: ACC",
+    "5 cargo (PLS, LMTV) + 1 recovery",
+    "Sky sector per vehicle: VC or gunner",
+    "Driver on NVDs watches the road",
+    "No passengers: every Soldier has a job"
+   ],
+   "start": 157.404,
+   "dur": 33.36,
+   "sentences": [
+    {
+     "text": "HAULER is eight vehicles: lead security, five PLS and LMTV cargo trucks, a recovery vehicle, and trail security.",
+     "start": 0.5,
+     "dur": 8.75
+    },
+    {
+     "text": "Per this unit's SOP, the CC rides in vehicle one, in the lead serial, and the ACC with trail security, so one strike cannot get both leaders.",
+     "start": 9.55,
+     "dur": 10.01
+    },
+    {
+     "text": "Every vehicle covers a sky sector: the driver on NVDs watches the road, so the vehicle commander is the air guard, and gunners add eyes.",
+     "start": 19.86,
+     "dur": 9.166
+    },
+    {
+     "text": "There are no passengers, so every Soldier has a job.",
+     "start": 29.326,
+     "dur": 3.134
+    }
+   ]
+  },
+  {
+   "id": "movement",
+   "type": "movement",
+   "kind": "do",
+   "title": "Movement Under NVDs",
+   "ref": "ATP 4-01.45; Unit SOP",
+   "onscreen": [
+    "Blacked out on NVDs; IR per SOP",
+    "Interval + speed per SOP",
+    "Drivers: watch the road for mines",
+    "VC + gunner: ground AND sky",
+    "Bridge: keep interval, no bunching",
+    "Halts: short, dispersed, concealed"
+   ],
+   "start": 190.764,
+   "dur": 30.002,
+   "sentences": [
+    {
+     "text": "At H-hour, HAULER crosses the SP blacked out on NVDs, using IR only per SOP.",
+     "start": 0.5,
+     "dur": 6.466
+    },
+    {
+     "text": "Drivers hold the briefed interval and speed, set by SOP for NVD safety and dispersion, and watch the road for mines.",
+     "start": 7.266,
+     "dur": 7.952
+    },
+    {
+     "text": "Vehicle commanders and gunners scan both the ground and their sky sectors.",
+     "start": 15.518,
+     "dur": 4.121
+    },
+    {
+     "text": "At the bridge, trucks keep their interval, and nobody bunches up on the approaches.",
+     "start": 19.939,
+     "dur": 4.497
+    },
+    {
+     "text": "Any halt is short, dispersed and concealed, and only on the CC's order.",
+     "start": 24.736,
+     "dur": 4.366
+    }
+   ]
+  },
+  {
+   "id": "isr",
+   "type": "isr",
+   "kind": "info",
+   "title": "Event 1: ISR Drone Overhead",
+   "ref": "ATP 3-01.81; Simulation",
+   "onscreen": [
+    "Heard, then seen: UAS, 10 o'clock high",
+    "SALUTE report: CC to higher",
+    "Net jammed: use the PACE alternate",
+    "Drone following: assume you're spotted",
+    "Expect fires within minutes",
+    "Identify and report before engaging"
+   ],
+   "start": 220.766,
+   "dur": 35.568,
+   "sentences": [
+    {
+     "text": "At H+40, HAULER is about 15 kilometers along ROUTE COPPER.",
+     "start": 0.5,
+     "dur": 4.496
+    },
+    {
+     "text": "The air guard in vehicle three hears a drone, then picks out a small, unlit quadcopter under NVDs, and calls, UAS, ten o'clock high.",
+     "start": 5.296,
+     "dur": 9.243
+    },
+    {
+     "text": "The crew sends a short SALUTE report to the CC, and with the higher net jammed, the CC passes it on the PACE alternate.",
+     "start": 14.839,
+     "dur": 7.403
+    },
+    {
+     "text": "A drone following a convoy is the find step of the kill chain, so expect fires or an attack drone within minutes.",
+     "start": 22.542,
+     "dur": 6.94
+    },
+    {
+     "text": "It could also be friendly, so identify and report before anyone engages.",
+     "start": 29.782,
+     "dur": 4.886
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "decision",
+   "kind": "info",
+   "title": "Decision Point 1: Unidentified Drone",
+   "ref": "ATP 3-01.81; Unit SOP",
+   "onscreen": [
+    "Unidentified drone following HAULER",
+    "A. Halt and shoot it down",
+    "B. Keep moving, open interval, expect IDF",
+    "C. Halt under trees until it leaves"
+   ],
+   "section": "DECISION POINT",
+   "dnum": 1,
+   "prompt": "An unidentified drone, not briefed as friendly, is following HAULER. What should the CC do?",
+   "options": [
+    "Halt so the gunners can shoot it down",
+    "Keep moving, open the interval, and expect indirect fire",
+    "Halt under the nearest trees until it leaves"
+   ],
+   "recommended": "B",
+   "why": [
+    "Once tracked, halting, even under trees, makes a fixed target",
+    "Fires aim where you will be: weigh the alternate route or a new pace",
+    "Moving and dispersed is much harder to hit",
+    "Not attacking: engage only per the ROE, weapons control status and CC"
+   ],
+   "pause_after": {
+    "0": 5.0
+   },
+   "start": 256.334,
+   "dur": 42.519,
+   "sentences": [
+    {
+     "text": "The drone matches nothing briefed as friendly and stays with HAULER, so what should the CC do: A, halt so the gunners can shoot it down, B, keep moving, open the interval, and expect indirect fire, or C, halt under the nearest trees until it leaves?",
+     "start": 0.5,
+     "dur": 15.024
+    },
+    {
+     "text": "Recommended: B, keep moving, open the interval as NVD safety allows, warn everyone to expect indirect fire, and weigh the alternate route or a new pace before the bridge, where the enemy expects you.",
+     "start": 20.824,
+     "dur": 13.309
+    },
+    {
+     "text": "Once you are tracked, any halt, even under trees, is a fixed target, because canopy hides a halt only before you are seen.",
+     "start": 34.433,
+     "dur": 7.185
+    }
+   ]
+  },
+  {
+   "id": "attack",
+   "type": "attack",
+   "kind": "do",
+   "title": "Event 2: Attack Drone Inbound",
+   "ref": "ATP 3-01.81; Unit SOP; ROE",
+   "onscreen": [
+    "Alert on the net: DRONE x3 + direction",
+    "Speed up as NVDs allow, open interval",
+    "Nobody closes on the target vehicle",
+    "C-UAS: only if issued and authorized",
+    "Downed drone = explosive hazard",
+    "Watch for a second drone"
+   ],
+   "start": 298.853,
+   "dur": 41.02,
+   "sentences": [
+    {
+     "text": "At H+48, the air guard in vehicle four hears a fast, high-pitched buzz and calls over the net, drone, drone, drone, two o'clock.",
+     "start": 0.5,
+     "dur": 8.504
+    },
+    {
+     "text": "Every driver speeds up as NVD safety allows and opens the interval, and nobody closes on vehicle four.",
+     "start": 9.304,
+     "dur": 6.949
+    },
+    {
+     "text": "In this scenario, vehicle five carries a C-UAS jammer, authorized before SP under higher's ROE and EW guidance, and its crew switches it on.",
+     "start": 16.553,
+     "dur": 9.975
+    },
+    {
+     "text": "The drone loses its link and crashes short of the road.",
+     "start": 26.828,
+     "dur": 2.878
+    },
+    {
+     "text": "Nobody approaches the wreck, which may still be armed, and the CC reports it as an explosive hazard.",
+     "start": 30.006,
+     "dur": 6.201
+    },
+    {
+     "text": "Air guards keep scanning, because a second drone often follows.",
+     "start": 36.507,
+     "dur": 3.613
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "type": "decision",
+   "kind": "info",
+   "title": "Decision Point 2: Attack Drone",
+   "ref": "Unit SOP; ROE",
+   "onscreen": [
+    "FPV diving at vehicle 4, jammer fails",
+    "A. All stop, dismount in the open",
+    "B. Close on vehicle 4, mass fire",
+    "C. Vehicle 4 SOP drill; others hold interval"
+   ],
+   "section": "DECISION POINT",
+   "dnum": 2,
+   "prompt": "The FPV keeps diving at vehicle four and the jammer has no effect. What do the crews do?",
+   "options": [
+    "All vehicles stop and the crews dismount in the open",
+    "Close on vehicle four and mass fire",
+    "Vehicle four runs its SOP drill while the others hold interval"
+   ],
+   "recommended": "C",
+   "why": [
+    "Jamming does not stop every drone, such as fiber-optic FPVs",
+    "Stopping, dismounting in the open or closing up gives the enemy more targets",
+    "A diving FPV is a hostile act: self-defense, only with a clear line of fire",
+    "Expect a second drone: only the designated vehicle comes for the crew"
+   ],
+   "pause_after": {
+    "0": 5.0
+   },
+   "start": 339.873,
+   "dur": 49.907,
+   "sentences": [
+    {
+     "text": "Suppose the jammer fails, as it would against a fiber-optic drone, so what do the crews do: A, all stop and dismount in the open, B, close on vehicle four and mass fire, or C, vehicle four runs its SOP drill while the others hold interval?",
+     "start": 0.5,
+     "dur": 15.663
+    },
+    {
+     "text": "Recommended: C, vehicle four runs its rehearsed drill, and if hit, the crew drives out if able or bails out to cover away from the truck, while a gunner with a clear line of fire, never toward a friendly vehicle, may engage a diving FPV in self-defense under the ROE.",
+     "start": 21.463,
+     "dur": 17.333
+    },
+    {
+     "text": "Soldiers in the open and bunched trucks are easy targets, so the rest hold interval, expect a second drone, and only the designated vehicle comes for the crew.",
+     "start": 39.095,
+     "dur": 9.911
+    }
+   ]
+  },
+  {
+   "id": "idf",
+   "type": "idf",
+   "kind": "do",
+   "title": "Event 3: Artillery Impacts",
+   "ref": "ATP 4-01.45; Unit SOP",
+   "onscreen": [
+    "Call it: INCOMING",
+    "In it: drive out as NVDs allow, don't stop",
+    "Short of it: don't drive in; halt or go around",
+    "Gunners low; nobody shelters beside a truck",
+    "Near a blast: concussion check",
+    "Short IDF report: drives counterfire"
+   ],
+   "start": 389.781,
+   "dur": 45.775,
+   "sentences": [
+    {
+     "text": "At H+55, with the drone still tracking HAULER, artillery rounds burst on both sides of the road mid-convoy.",
+     "start": 0.5,
+     "dur": 7.291
+    },
+    {
+     "text": "Crews call incoming, and drivers caught in the impacts speed up as NVD safety allows and drive out without stopping.",
+     "start": 8.091,
+     "dur": 7.405
+    },
+    {
+     "text": "Vehicles short of the impacts, and the lead if rounds land ahead, do not drive into them, but halt short, dispersed, or go around on order.",
+     "start": 15.796,
+     "dur": 7.999
+    },
+    {
+     "text": "Gunners get low, and nobody dismounts to shelter beside a truck.",
+     "start": 24.095,
+     "dur": 3.631
+    },
+    {
+     "text": "Because HAULER is dispersed, only vehicle five, a PLS, is disabled, and its crew, with no visible injuries, still needs a concussion check once safe.",
+     "start": 28.026,
+     "dur": 9.739
+    },
+    {
+     "text": "The CC's short report, with location, time, rounds and direction of fire, helps higher direct counterfire.",
+     "start": 38.065,
+     "dur": 6.81
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "type": "decision",
+   "kind": "info",
+   "title": "Decision Point 3: Disabled Vehicle",
+   "ref": "ATP 4-31; ATP 4-01.45; Unit SOP",
+   "onscreen": [
+    "Vehicle 5 disabled; no visible injuries",
+    "A. Crew + SIs out by fast pickup",
+    "B. Recovery vehicle drives in to tow",
+    "C. Halt and secure vehicle 5"
+   ],
+   "section": "DECISION POINT",
+   "dnum": 3,
+   "prompt": "Vehicle five is disabled in the impact area, with no visible injuries to its crew. What happens next?",
+   "options": [
+    "The crew grabs weapons and sensitive items for a fast pickup",
+    "The recovery vehicle drives in now to tow vehicle five out",
+    "The convoy halts to secure vehicle five until the shelling stops"
+   ],
+   "recommended": "A",
+   "why": [
+    "The impact area is still observed: expect more fires",
+    "A pickup takes seconds; a tow hook-up takes minutes",
+    "People and sensitive items first; zeroize radios per SOP",
+    "Tow, later recovery or denial: CC per SOP and higher's guidance"
+   ],
+   "pause_after": {
+    "0": 5.0
+   },
+   "start": 435.555,
+   "dur": 48.249,
+   "sentences": [
+    {
+     "text": "Vehicle five is disabled in the impact area, so what next: A, the crew grabs weapons and sensitive items for a fast pickup, B, the recovery vehicle drives in now to tow it out, or C, the convoy halts to secure it until the shelling stops?",
+     "start": 0.5,
+     "dur": 15.475
+    },
+    {
+     "text": "Recommended: A, the crew takes weapons, NVDs and sensitive items and zeroizes the radios per SOP, the designated pickup vehicle loads them in seconds, and at the rally point the CC decides on recovery or denial per SOP and higher's guidance.",
+     "start": 21.275,
+     "dur": 17.467
+    },
+    {
+     "text": "The impact area is still watched, and a pickup takes seconds, while a recovery vehicle hooking up sits for minutes as a fixed, priority target.",
+     "start": 39.041,
+     "dur": 8.307
+    }
+   ]
+  },
+  {
+   "id": "ambush",
+   "type": "ambush",
+   "kind": "do",
+   "title": "Event 4: Ambush at the Bridge",
+   "ref": "ATP 4-01.45; ATP 3-21.8; ATP 4-02.11",
+   "onscreen": [
+    "In the kill zone: return fire, drive out",
+    "Not in it yet: halt short, dispersed",
+    "Suppress per ROE: PID, clear line of fire",
+    "CC reports; ACC leads the halted element",
+    "Link up at the rally point",
+    "Under fire: tourniquet is the only care",
+    "Open road? Drive out. Stopped? Fight out"
+   ],
+   "start": 483.804,
+   "dur": 55.581,
+   "sentences": [
+    {
+     "text": "At H+80, as the lead crosses the bridge, machine guns open fire from the far tree line.",
+     "start": 0.5,
+     "dur": 6.271
+    },
+    {
+     "text": "Vehicles one and two, in the kill zone, return fire and drive through, while the rest halt short, dispersed, not bunched where drones and guns can find them.",
+     "start": 7.071,
+     "dur": 9.076
+    },
+    {
+     "text": "Gunners outside the kill zone suppress positively identified enemy per the ROE, only with a clear line of fire, never over or past friendly vehicles.",
+     "start": 16.446,
+     "dur": 9.905
+    },
+    {
+     "text": "The CC, fighting through in vehicle one, reports the contact, while the ACC, as briefed, leads the halted element out by the alternate route and crossing to the link-up rally point.",
+     "start": 26.651,
+     "dur": 11.466
+    },
+    {
+     "text": "In vehicle two, the wounded assistant driver puts on his own tourniquet on the move, because under fire, a tourniquet for life-threatening limb bleeding is the only treatment.",
+     "start": 38.417,
+     "dur": 9.922
+    },
+    {
+     "text": "In any ambush, if the road is open, drive out; if stopped, return heavy fire at once and fight out.",
+     "start": 48.639,
+     "dur": 6.042
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "type": "decision",
+   "kind": "info",
+   "title": "Decision Point 4: Blocked Kill Zone",
+   "ref": "ATP 4-01.45; ATP 3-21.8; Unit SOP",
+   "onscreen": [
+    "Vehicle 2 stalls on the bridge",
+    "A. Stay in the cab for recovery",
+    "B. Dismount away with casualty, off bridge",
+    "C. Trucks behind push it clear"
+   ],
+   "section": "DECISION POINT",
+   "dnum": 4,
+   "prompt": "Vehicle two stalls on the bridge, partly blocking it, with its crew and a casualty in the kill zone. What do they do?",
+   "options": [
+    "Stay in the cab and wait for recovery",
+    "Dismount away from the enemy with the casualty and get off the bridge",
+    "Wait for the trucks behind to push vehicle two clear"
+   ],
+   "recommended": "B",
+   "why": [
+    "A stalled truck on a bridge is a pre-planned target",
+    "More trucks on the bridge means more targets and a blocked road",
+    "Nobody is left behind: the crew brings the casualty",
+    "Fire superiority first, then people, then the truck"
+   ],
+   "pause_after": {
+    "0": 5.0
+   },
+   "start": 539.385,
+   "dur": 43.266,
+   "sentences": [
+    {
+     "text": "Now change one fact: vehicle two stalls on the bridge, partly blocking it, so what does its crew do: A, stay in the cab for recovery, B, dismount away from the enemy with the casualty and get off the bridge, or C, wait for the trucks behind to push it clear?",
+     "start": 0.5,
+     "dur": 15.262
+    },
+    {
+     "text": "Recommended: B, dismount away from the enemy with the wounded assistant driver, watch for the bridge edge and mines, get off the bridge to cover, and return fire until picked up under covering fire per SOP.",
+     "start": 21.062,
+     "dur": 12.939
+    },
+    {
+     "text": "A bridge is a likely pre-planned target, a stalled truck is a fixed one, and more trucks on it mean more targets and a fully blocked road.",
+     "start": 34.301,
+     "dur": 8.064
+    }
+   ]
+  },
+  {
+   "id": "consolidate",
+   "type": "consolidate",
+   "kind": "do",
+   "title": "Consolidate and Reorganize",
+   "ref": "ATP 3-21.8; ATP 4-02.11; ATP 4-02.2; Unit SOP",
+   "onscreen": [
+    "360 security, dispersed, concealed",
+    "Account: people, weapons, SIs",
+    "ACE/LACE to the ACC, face to face",
+    "Blast-exposed crew: concussion check",
+    "TCCC, 9-line, CASEVAC in own vehicle",
+    "Report: contact, casualty, vehicle 5",
+    "Don't linger: continue or abort"
+   ],
+   "start": 582.651,
+   "dur": 49.955,
+   "sentences": [
+    {
+     "text": "After link-up at the rally point beyond the river, HAULER sets 360 security, dispersed under canopy, with air guards up.",
+     "start": 0.5,
+     "dur": 7.519
+    },
+    {
+     "text": "Leaders account for every Soldier, weapon, NVD and sensitive item, and the ACC collects ACE or LACE reports face to face.",
+     "start": 8.319,
+     "dur": 8.847
+    },
+    {
+     "text": "The CLS treats the wounded assistant driver, and vehicle five's crew are flagged for a concussion check.",
+     "start": 17.466,
+     "dur": 5.887
+    },
+    {
+     "text": "The CC sends a 9-line MEDEVAC request, but air evacuation may not come, so HAULER plans to carry the casualty in its own vehicle, with continued care, to the evacuation point set by higher.",
+     "start": 23.653,
+     "dur": 13.365
+    },
+    {
+     "text": "The CC reports the contact, the casualty, vehicle five's location and convoy status, then with higher decides to continue or abort, without lingering at a watched rally point.",
+     "start": 37.318,
+     "dur": 11.737
+    }
+   ]
+  },
+  {
+   "id": "lessons",
+   "type": "lessons",
+   "kind": "info",
+   "title": "Lessons From Today's Battlefield",
+   "ref": "FM 4-0; Army Sustainment; MWI",
+   "onscreen": [
+    "Assume you are watched",
+    "Disperse; keep moving",
+    "Short halts, concealed from above",
+    "Vary routes and timing",
+    "No single device is a silver bullet",
+    "Layer defenses; rehearse drills"
+   ],
+   "start": 632.606,
+   "dur": 16.067,
+   "sentences": [
+    {
+     "text": "From recent conflicts: assume you are always watched.",
+     "start": 0.5,
+     "dur": 3.082
+    },
+    {
+     "text": "Disperse, keep moving, keep halts short and concealed, and vary routes and timing.",
+     "start": 3.882,
+     "dur": 4.538
+    },
+    {
+     "text": "No single device is a silver bullet, so layer your defenses and rehearse until the drills are automatic.",
+     "start": 8.72,
+     "dur": 6.447
+    }
+   ]
+  },
+  {
+   "id": "matrix",
+   "type": "matrix",
+   "kind": "info",
+   "title": "Threat Matrix",
+   "ref": "Summary",
+   "onscreen": [
+    "ISR drone: conceal, report, keep moving",
+    "Attack drone: disperse, alert, SOP drill",
+    "Artillery: drive out, never in; rally",
+    "Ambush: leave kill zone, suppress, rally"
+   ],
+   "rows": [
+    [
+     "ISR drone",
+     "Night moves, canopy, EMCON, IR discipline",
+     "Hear, then see: air guards by sector",
+     "Keep moving, open interval, SALUTE report",
+     "Expect IDF; weigh alternate route or pace"
+    ],
+    [
+     "Attack drone",
+     "Dispersion, speed, signature discipline",
+     "Alert on the net + clock direction",
+     "SOP drill; hold interval; self-defense, clear line",
+     "2nd drone watch; designated pickup; TCCC; mark UXO"
+    ],
+    [
+     "Artillery",
+     "No long halts; avoid choke points",
+     "Tracked = expect fires; call INCOMING",
+     "In it: drive out. Short of it: halt or go around",
+     "Rally, account, concussion checks, report"
+    ],
+    [
+     "Ambush",
+     "Alternate routes; no bunching at bridges",
+     "Scan tree lines; PID; watch for civilians",
+     "In kill zone: drive out. Others: halt short, suppress",
+     "ACC leads out; link up; 360; ACE/LACE; TCCC; 9-line"
+    ]
+   ],
+   "start": 648.673,
+   "dur": 16.631,
+   "sentences": [
+    {
+     "text": "Here is the lesson on one page.",
+     "start": 0.5,
+     "dur": 1.729
+    },
+    {
+     "text": "ISR drone: conceal, report, and keep moving.",
+     "start": 2.529,
+     "dur": 2.99
+    },
+    {
+     "text": "Attack drone: disperse, alert, and run the drill.",
+     "start": 5.819,
+     "dur": 2.636
+    },
+    {
+     "text": "Artillery: drive out, never in, then rally and report.",
+     "start": 8.756,
+     "dur": 3.183
+    },
+    {
+     "text": "Ambush: leave the kill zone, suppress per the ROE, and rally.",
+     "start": 12.239,
+     "dur": 3.491
+    }
+   ]
+  },
+  {
+   "id": "quizintro",
+   "type": "quizintro",
+   "kind": "info",
+   "section": "KNOWLEDGE CHECK",
+   "title": "Knowledge Check",
+   "ref": "",
+   "onscreen": [],
+   "start": 665.304,
+   "dur": 8.598,
+   "sentences": [
+    {
+     "text": "Knowledge check.",
+     "start": 0.5,
+     "dur": 0.832
+    },
+    {
+     "text": "6 questions.",
+     "start": 1.632,
+     "dur": 0.973
+    },
+    {
+     "text": "Answer each one before the answer appears, and pause the video if you need more time.",
+     "start": 2.905,
+     "dur": 4.792
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 1 of 6",
+   "ref": "ATP 3-01.81",
+   "onscreen": [
+    "Unknown drone following: what do you assume?",
+    "A. Only watching, no threat",
+    "B. Spotted; fires may follow in minutes",
+    "C. Friendly unless it attacks"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 1,
+   "of": 6,
+   "question": "An unidentified drone is following your convoy. What should you assume?",
+   "choices": [
+    "It is only watching and poses no threat",
+    "You are likely spotted, and fires may follow within minutes",
+    "It is friendly unless it attacks"
+   ],
+   "answer": "B",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 673.902,
+   "dur": 24.4,
+   "sentences": [
+    {
+     "text": "An unidentified drone is following your convoy, so what should you assume: A, it is only watching and poses no threat, B, you are likely spotted and fires may follow within minutes, or C, it is friendly unless it attacks?",
+     "start": 0.5,
+     "dur": 14.181
+    },
+    {
+     "text": "Answer: B, assume you are spotted, expect fires within minutes, and report it.",
+     "start": 18.981,
+     "dur": 4.518
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 2 of 6",
+   "ref": "ATP 4-01.45; Unit SOP",
+   "onscreen": [
+    "Rounds land around your truck. Now?",
+    "A. Drive out without stopping",
+    "B. Halt, take cover beside the truck",
+    "C. Close up the interval"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 2,
+   "of": 6,
+   "question": "Artillery rounds land around your truck in the middle of the convoy. What do you do?",
+   "choices": [
+    "Drive out without stopping",
+    "Halt and take cover beside the truck",
+    "Close up the interval to stay together"
+   ],
+   "answer": "A",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 698.301,
+   "dur": 23.177,
+   "sentences": [
+    {
+     "text": "Artillery rounds land around your truck mid-convoy, so what do you do: A, drive out without stopping, B, halt and take cover beside the truck, or C, close up the interval to stay together?",
+     "start": 0.5,
+     "dur": 11.747
+    },
+    {
+     "text": "Answer: A, drive out without stopping, as NVD safety allows, then rally, account and report.",
+     "start": 16.547,
+     "dur": 5.73
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 3 of 6",
+   "ref": "ATP 3-01.81",
+   "onscreen": [
+    "Why isn't a jammer enough?",
+    "A. Only work in daylight",
+    "B. Only stop fixed-wing drones",
+    "C. Some drones ignore jamming"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 3,
+   "of": 6,
+   "question": "Why can't a jammer be your only defense against attack drones?",
+   "choices": [
+    "Jammers work only in daylight",
+    "Jammers stop only fixed-wing drones",
+    "Some drones, like fiber-optic FPVs, ignore jamming"
+   ],
+   "answer": "C",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 721.479,
+   "dur": 23.512,
+   "sentences": [
+    {
+     "text": "Why can't a jammer be your only defense against attack drones: A, jammers work only in daylight, B, jammers stop only fixed-wing drones, or C, some drones, like fiber-optic FPVs, ignore jamming?",
+     "start": 0.5,
+     "dur": 13.097
+    },
+    {
+     "text": "Answer: C, so you still need dispersion, movement, passive measures and rehearsed drills.",
+     "start": 17.897,
+     "dur": 4.714
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 4 of 6",
+   "ref": "ATP 4-01.45; Unit SOP",
+   "onscreen": [
+    "Lead in kill zone, road open. Vehicles behind?",
+    "A. Close up behind the lead",
+    "B. Dismount and assault the bridge",
+    "C. Halt short, dispersed; suppress"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 4,
+   "of": 6,
+   "question": "Vehicles one and two are in a kill zone at the bridge, and the road is open. What do the vehicles behind do?",
+   "choices": [
+    "Close up behind the lead",
+    "Dismount and assault the bridge",
+    "Halt short, dispersed, and suppress per the ROE"
+   ],
+   "answer": "C",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 744.991,
+   "dur": 29.992,
+   "sentences": [
+    {
+     "text": "Vehicles one and two are in a kill zone at the bridge, and the road is open, so what do the vehicles behind do: A, close up behind the lead, B, dismount and assault the bridge, or C, halt short, dispersed, and suppress per the ROE?",
+     "start": 0.5,
+     "dur": 14.218
+    },
+    {
+     "text": "Answer: C, halt short, dispersed, and suppress with a clear line of fire until ordered to move, unless your SOP pushes everyone through an open kill zone.",
+     "start": 19.018,
+     "dur": 10.074
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 5 of 6",
+   "ref": "ATP 4-02.11; TCCC Guidelines",
+   "onscreen": [
+    "Care under fire: what comes first?",
+    "A. Return fire, get out of the kill zone",
+    "B. Full head-to-toe assessment",
+    "C. The 9-line MEDEVAC request"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 5,
+   "of": 6,
+   "question": "In TCCC care under fire, what comes first?",
+   "choices": [
+    "Return fire and get out of the kill zone",
+    "A full head-to-toe assessment",
+    "The 9-line MEDEVAC request"
+   ],
+   "answer": "A",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 774.983,
+   "dur": 23.948,
+   "sentences": [
+    {
+     "text": "In TCCC care under fire, what comes first: A, return fire and get out of the kill zone, B, a full head-to-toe assessment, or C, the 9-line MEDEVAC request?",
+     "start": 0.5,
+     "dur": 10.728
+    },
+    {
+     "text": "Answer: A, win the fight or get out of the kill zone, and under fire the only treatment is a tourniquet for life-threatening limb bleeding.",
+     "start": 15.528,
+     "dur": 7.519
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "quiz",
+   "kind": "info",
+   "title": "Question 6 of 6",
+   "ref": "ATP 3-01.81; ROE",
+   "onscreen": [
+    "Drone not attacking: who OKs engaging?",
+    "A. A gunner who thinks it's hostile",
+    "B. The CC, per the ROE from higher",
+    "C. The air guard who spots it"
+   ],
+   "section": "KNOWLEDGE CHECK",
+   "num": 6,
+   "of": 6,
+   "question": "Who decides whether your gunners may engage a drone that is not attacking you?",
+   "choices": [
+    "Any gunner who thinks it is hostile",
+    "The CC, applying higher's ROE and weapons control status",
+    "The air guard who spots it"
+   ],
+   "answer": "B",
+   "pause_after": {
+    "0": 4.0
+   },
+   "start": 798.93,
+   "dur": 29.489,
+   "sentences": [
+    {
+     "text": "Who decides whether your gunners may engage a drone that is not attacking you: A, any gunner who thinks it is hostile, B, the CC, applying higher's ROE and weapons control status, or C, the air guard who spots it?",
+     "start": 0.5,
+     "dur": 13.592
+    },
+    {
+     "text": "Answer: B, since friendly drones share the sky, but a drone attacking you is a hostile act, and the ROE preserve self-defense, so know yours before SP.",
+     "start": 18.392,
+     "dur": 10.196
+    }
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "summary",
+   "kind": "info",
+   "title": "Recap",
+   "ref": "Summary",
+   "onscreen": [
+    "Assume you are always watched",
+    "Plan for the threat before SP",
+    "Drone: report it, keep moving",
+    "IDF: drive out, never in",
+    "Ambush: leave the kill zone, suppress",
+    "Consolidate: secure, account, treat"
+   ],
+   "start": 828.419,
+   "dur": 17.924,
+   "sentences": [
+    {
+     "text": "To recap: assume you are watched, plan before SP, and manage your signature.",
+     "start": 0.5,
+     "dur": 4.394
+    },
+    {
+     "text": "Report drones and keep moving.",
+     "start": 5.194,
+     "dur": 1.685
+    },
+    {
+     "text": "Under artillery, drive out, never in.",
+     "start": 7.179,
+     "dur": 2.038
+    },
+    {
+     "text": "In an ambush, leave the kill zone, suppress per the ROE, and break contact.",
+     "start": 9.517,
+     "dur": 4.475
+    },
+    {
+     "text": "Then consolidate, treat casualties, and report.",
+     "start": 14.292,
+     "dur": 2.732
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "kind": "info",
+   "title": "References",
+   "ref": "References",
+   "onscreen": [
+    "ATP 4-01.45, Tactical Convoy Operations",
+    "ATP 3-01.81, Counter-UAS Operations",
+    "FM 4-0, Sustainment Operations",
+    "ATP 3-21.8, Infantry Platoon and Squad",
+    "ATP 4-02.11, Casualty Response and TCCC",
+    "ATP 4-02.2, Medical Evacuation",
+    "ATP 4-31, Ground Equipment BDAR and Recovery"
+   ],
+   "start": 846.344,
+   "dur": 12.656,
+   "sentences": [
+    {
+     "text": "This was a simulation for training.",
+     "start": 0.5,
+     "dur": 1.867
+    },
+    {
+     "text": "Always follow current doctrine, your unit SOP, the ROE and your commander's guidance.",
+     "start": 2.667,
+     "dur": 5.838
+    },
+    {
+     "text": "Disperse, keep moving, report, and bring everyone home.",
+     "start": 8.805,
+     "dur": 2.951
+    }
+   ]
+  }
+ ]
+};
