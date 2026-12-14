@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convoy Under Threat</title>
+<style>
+  :root { --bg:#050806; --fg:#d8f5dc; --muted:#7f9a84; --accent:#5dff7a; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family: Inter, "DejaVu Sans", system-ui, sans-serif; }
+  #wrap { max-width:1280px; margin:0 auto; padding-block:16px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); box-sizing:border-box; }
+  canvas { width:100%; height:auto; display:block; background:#000; border-radius:6px; }
+  #ctl { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  #ctl button { background:#12301a; color:var(--fg); border:1px solid #2c5a36; border-radius:4px; padding:6px 14px; font:inherit; cursor:pointer; }
+  #ctl button:focus-visible, #ctl input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #ctl input { flex:1; min-width:0; accent-color: var(--accent); }
+  #tc { font-variant-numeric: tabular-nums; color:var(--muted); min-width:90px; text-align:right; }
+  body.render #wrap { padding:0 !important; max-width:none; } body.render #ctl { display:none; } body.render canvas { border-radius:0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1280" height="720"></canvas>
+  <div id="ctl"><button id="play">Play</button><input id="seek" type="range" min="0" max="300" step="0.01" value="0"><span id="tc">0:00</span></div>
+  <audio id="aud" src="narration.m4a" preload="auto"></audio>
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+<script>
+"use strict";
+// ======================= helpers =======================
+const BLUE = '#7fb2ff', HOSTILE = '#ff4d4d', FRIEND = '#4be36a';
+function bullets() { return (SC.onscreen || []).filter(Boolean); }
+function speechSpan() { const n = SC.sentences.length; return [sStart(0), sEnd(n - 1)]; }
+function bulletAt(i, n) { const [a, b] = speechSpan(); return a + 0.6 + i * Math.max(0.8, (b - a - 1.2) / Math.max(1, n)); }
+function nS() { return SC.sentences.length; }
+function sAt(i) { return sStart(Math.min(i, nS() - 1)); }
+function checklist(x, y, items, w = 480, size = 21, gap = 60, maxY = 560) {
+  if (items.length > 1) gap = Math.min(gap, (maxY - y) / (items.length - 1)); if (gap < 50) size = Math.min(size, 19);
+  items.forEach((s, i) => { const a = reveal(bulletAt(i, items.length), 0.4); const yy = y + i * gap; const lines = wrap(s, w - 50, size, 500);
+    ctx.globalAlpha = 0.25 + 0.75 * a; ctx.strokeStyle = '#3c7a4b'; ctx.lineWidth = 2; ctx.strokeRect(x, yy - 20, 28, 28); ctx.globalAlpha = 1;
+    if (a > 0) { ctx.globalAlpha = a; check(x + 14, yy - 6, 24); ctx.globalAlpha = 1; }
+    lines.forEach((l, k) => text(l, x + 44, yy + k * (size + 4), size, '#d8f5dc', 500, 'left', 0.35 + 0.65 * a)); });
+}
+function cardsScene(title, left) {
+  mapBG(); const items = bullets();
+  if (left) left();
+  const x = left ? 660 : 160, w = left ? 560 : 960;
+  panel(x - 30, 120, w + 40, 460); text(title, x, 168, 24, '#eaffef', 800);
+  checklist(x, 228, items, w, 21, 64);
+}
+
+// ======================= vehicles (top view, front +x, rotated by ang) =======================
+const LMTV = { L: 6.4, W: 2.44, cab: 2.1, axles: [1.15, 5.05], track: 1.9, tireR: 0.55, tireW: 0.4 };
+function lmtvTop(x, y, ppm, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.ang || 0); const m = v => v * ppm, hw = LMTV.W / 2;
+  ctx.fillStyle = '#0b0b0b'; for (const ax of LMTV.axles) for (const sg of [-1, 1]) ctx.fillRect(-m(ax + LMTV.tireR), sg * m(LMTV.track / 2) - m(LMTV.tireW / 2), m(LMTV.tireR * 2), m(LMTV.tireW));
+  ctx.fillStyle = '#4f5a3a'; ctx.fillRect(-m(LMTV.L), -m(hw), m(LMTV.L - LMTV.cab - 0.15), m(LMTV.W));
+  ctx.fillStyle = o.body || '#66714b'; ctx.fillRect(-m(LMTV.cab), -m(hw), m(LMTV.cab), m(LMTV.W));
+  ctx.restore();
+}
+// gun truck (JLTV-class security vehicle) with turret
+function gunTop(x, y, ppm, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.ang || 0); const m = v => v * ppm, L = 6.3, Wd = 2.5;
+  ctx.fillStyle = '#0b0b0b'; for (const ax of [1.1, 4.6]) for (const sg of [-1, 1]) ctx.fillRect(-m(ax + 0.55), sg * m(1.0) - m(0.22), m(1.1), m(0.44));
+  ctx.fillStyle = o.body || '#5d6a48'; roundRect(-m(L), -m(Wd / 2), m(L), m(Wd), m(0.5)); ctx.fill();
+  ctx.fillStyle = '#3e4831'; ctx.beginPath(); ctx.arc(-m(3.2), 0, m(0.9), 0, 7); ctx.fill();
+  const ta = o.turret ?? 0; ctx.strokeStyle = '#1e2318'; ctx.lineWidth = Math.max(2, m(0.25)); ctx.beginPath(); ctx.moveTo(-m(3.2), 0); ctx.lineTo(-m(3.2) + Math.cos(ta) * m(2.2), Math.sin(ta) * m(2.2)); ctx.stroke();
+  ctx.restore();
+}
+function wreckerTop(x, y, ppm, o = {}) {
+  plsTop(x, y, ppm, { ...o, noRack: true });
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.ang || 0); ctx.strokeStyle = '#2a2f22'; ctx.lineWidth = Math.max(2, ppm * 0.5); ctx.beginPath(); ctx.moveTo(-ppm * 6, 0); ctx.lineTo(-ppm * 10.5, 0); ctx.stroke();
+  ctx.fillStyle = '#c9a646'; ctx.fillRect(-ppm * 10.8, -ppm * 0.3, ppm * 0.6, ppm * 0.6); ctx.restore();
+}
+const CONVOY = ['gun', 'pls', 'lmtv', 'pls', 'pls', 'lmtv', 'wrecker', 'gun'];
+const VLEN = { gun: 6.3, pls: PLS.LF, lmtv: LMTV.L, wrecker: PLS.L };
+function drawVeh(t, x, y, ang, ppm, o = {}) {
+  const f = { gun: gunTop, pls: plsTop, lmtv: lmtvTop, wrecker: wreckerTop }[t]; f(x, y, ppm, { ...o, ang });
+}
+
+// ======================= paths =======================
+function makePath(pts) {
+  const seg = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); L += l; }
+  return { pts, L, at(d) { d = clamp(d, 0, L); for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const a = pts[i], b = pts[i + 1], k = clamp(d / seg[i], 0, 1); return { x: lerp(a[0], b[0], k), y: lerp(a[1], b[1], k), ang: Math.atan2(b[1] - a[1], b[0] - a[0]) }; } d -= seg[i]; } } };
+}
+function smoothPath(ctrl, n = 24) { // Catmull-Rom through control points -> dense polyline
+  const out = []; for (let i = 0; i < ctrl.length - 1; i++) { const p0 = ctrl[Math.max(0, i - 1)], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+      0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
+  out.push(ctrl.at(-1)); return makePath(out);
+}
+
+// ======================= tactical map =======================
+const VPPM = 5.0;            // vehicle drawing scale (symbols enlarged vs. map)
+function terrain(seed, o = {}) {
+  ctx.fillStyle = '#09110c'; ctx.fillRect(0, 0, W, H);
+  const r = rng(seed);
+  for (let i = 0; i < 26; i++) { const x = r() * W, y = r() * H, w = 120 + r() * 240, h = 80 + r() * 160, a = (r() - 0.5) * 0.6;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = r() < 0.5 ? '#0e1a12' : '#111f15'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.strokeStyle = 'rgba(93,255,122,0.05)'; for (let k = -w / 2; k < w / 2; k += 9) { ctx.beginPath(); ctx.moveTo(k, -h / 2); ctx.lineTo(k, h / 2); ctx.stroke(); } ctx.restore(); }
+  (o.trees || []).forEach(line => treeLine(line, seed + 7));
+  if (o.river) river(o.river);
+  (o.village || []).forEach(v => village(v[0], v[1], seed + 3));
+  ctx.strokeStyle = 'rgba(93,255,122,0.05)'; ctx.lineWidth = 1; for (let x = 0; x < W; x += 80) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.stroke(); } for (let y = 0; y < H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke(); }
+}
+function treeLine(pts, seed) { const r = rng(seed + pts[0][0]); const P = makePath(pts); for (let d = 0; d < P.L; d += 9) { const p = P.at(d); const rr = 9 + r() * 9; ctx.fillStyle = r() < 0.5 ? '#0c2a17' : '#0f3019'; ctx.beginPath(); ctx.arc(p.x + (r() - 0.5) * 12, p.y + (r() - 0.5) * 12, rr, 0, 7); ctx.fill(); } }
+function river(pts) { const P = smoothPath(pts); ctx.strokeStyle = '#12314a'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.beginPath(); P.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.strokeStyle = 'rgba(127,178,255,0.18)'; ctx.lineWidth = 2; ctx.stroke(); }
+function village(x, y, seed) { const r = rng(seed + x); for (let i = 0; i < 16; i++) { const bx = x + (r() - 0.5) * 170, by = y + (r() - 0.5) * 120, w = 14 + r() * 16, h = 12 + r() * 14; ctx.fillStyle = '#26302a'; ctx.fillRect(bx, by, w, h); ctx.fillStyle = '#323d35'; ctx.fillRect(bx + 2, by + 2, w - 4, h / 2 - 2); } }
+function road(P, w = 16) { ctx.strokeStyle = '#2d3328'; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); P.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+  ctx.strokeStyle = 'rgba(220,210,160,0.22)'; ctx.lineWidth = 1.5; ctx.setLineDash([10, 12]); ctx.stroke(); ctx.setLineDash([]); }
+function bridge(x, y, ang, len = 70) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = '#4a4a40'; ctx.fillRect(-len / 2, -13, len, 26); ctx.fillStyle = '#6a6a5c'; ctx.fillRect(-len / 2, -15, len, 3); ctx.fillRect(-len / 2, 12, len, 3); ctx.restore(); }
+// convoy along a path: lead at distance d; returns vehicle states
+function convoy(P, d, gap, o = {}) {
+  const out = []; let pos = d;
+  CONVOY.forEach((t, i) => { const g = (o.gaps && o.gaps[i]) || 0; if (i > 0) pos -= (gap + g); const p = (o.pos && o.pos[i] != null) ? o.pos[i] : P.at(pos); out.push({ t, i, x: p.x, y: p.y, ang: p.ang, d: pos }); });
+  out.slice().reverse().forEach(v => { if (o.hide && o.hide.includes(v.i)) return; drawVeh(v.t, v.x + Math.cos(v.ang) * VLEN[v.t] * VPPM / 2, v.y + Math.sin(v.ang) * VLEN[v.t] * VPPM / 2, v.ang, VPPM, { body: o.body && o.body[v.i], turret: o.turret && o.turret[v.i] });
+    if (o.labels !== false) text(String(v.i + 1), v.x, v.y - 14, 12, '#c9e8cd', 900, 'center');
+    if (o.disabled && o.disabled.includes(v.i)) smokePlume(v.x, v.y, LT, 0); });
+  return out;
+}
+// ======================= effects =======================
+function droneTop(x, y, s = 1, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.ang || 0);
+  if (o.shadow) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(o.shadow, o.shadow * 0.8, 9 * s, 5 * s, 0, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = o.col || HOSTILE; ctx.lineWidth = 2.2 * s; ctx.beginPath(); ctx.moveTo(-9 * s, -9 * s); ctx.lineTo(9 * s, 9 * s); ctx.moveTo(9 * s, -9 * s); ctx.lineTo(-9 * s, 9 * s); ctx.stroke();
+  ctx.fillStyle = o.col || HOSTILE; ctx.fillRect(-3.5 * s, -3.5 * s, 7 * s, 7 * s);
+  ctx.globalAlpha = 0.55; for (const [dx, dy] of [[-9, -9], [9, 9], [9, -9], [-9, 9]]) { ctx.beginPath(); ctx.arc(dx * s, dy * s, 5.5 * s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+  ctx.restore();
+}
+function impact(x, y, t0, t, big = 1) {
+  const a = t - t0; if (a < 0) return;
+  ctx.fillStyle = 'rgba(8,8,6,0.85)'; ctx.beginPath(); ctx.ellipse(x, y, 11 * big, 8 * big, 0.3, 0, 7); ctx.fill();          // crater
+  for (let k = 0; k < 6; k++) { const ka = a - k * 0.25; if (ka <= 0) continue; const dx = Math.sin(k * 2.1) * 10 + ka * 9, dy = -ka * 5 + Math.cos(k * 1.7) * 6, rr = (10 + ka * 7) * big, al = clamp(0.45 - ka * 0.05, 0, 0.45);
+    ctx.fillStyle = `rgba(120,125,115,${al})`; ctx.beginPath(); ctx.arc(x + dx, y + dy, rr, 0, 7); ctx.fill(); }                    // smoke
+  if (a < 1.2) { const k = a / 1.2; ctx.strokeStyle = `rgba(255,200,120,${0.8 * (1 - k)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 10 + k * 70 * big, 0, 7); ctx.stroke(); }
+  if (a < 0.35) { glow(ctx, x, y, 60 * big * (1 - a / 0.35) + 10, '255,230,170', 1); }
+}
+function smokePlume(x, y, t, t0) { const a = Math.max(0, t - t0); for (let k = 0; k < 5; k++) { const ka = (a * 0.6 + k * 0.7) % 3.5; ctx.fillStyle = `rgba(110,112,104,${0.35 * (1 - ka / 3.5)})`; ctx.beginPath(); ctx.arc(x + ka * 10, y - ka * 14, 6 + ka * 6, 0, 7); ctx.fill(); } }
+function enemyPos(x, y, lab = 'ENY') { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = 'rgba(255,77,77,0.25)'; ctx.strokeStyle = HOSTILE; ctx.lineWidth = 2.5; ctx.fillRect(-11, -11, 22, 22); ctx.strokeRect(-11, -11, 22, 22); ctx.restore(); text(lab, x, y + 30, 11, HOSTILE, 900, 'center'); }
+function fireLine(x1, y1, x2, y2, col, t, speed = 300) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([6, 14]); ctx.lineDashOffset = -t * speed; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]); }
+function callout(s, x, y, col = AMBER, a = 1, size = 15) { if (a <= 0) return; ctx.font = `800 ${size}px ${FONT}`; const w = ctx.measureText(s).width + 20; ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.8)'; roundRect(x - w / 2, y - size - 6, w, size + 16, 6); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1; text(s, x, y + 2, size, col, 800, 'center', a); }
+function rallyFlag(x, y, lab = 'RALLY POINT') { ctx.strokeStyle = '#eaffef'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 34); ctx.stroke(); ctx.fillStyle = FRIEND; ctx.beginPath(); ctx.moveTo(x, y - 34); ctx.lineTo(x + 24, y - 27); ctx.lineTo(x, y - 20); ctx.fill(); text(lab, x, y + 18, 12, FRIEND, 900, 'center'); }
+function legendBox(items) { panel(980, 470, 270, 28 + items.length * 22, 'rgba(0,0,0,0.72)'); items.forEach(([draw, lab], i) => { const y = 494 + i * 22; draw(1000, y - 5); text(lab, 1022, y, 13, '#c9e8cd', 700); }); }
+function simBadge() { ctx.fillStyle = 'rgba(0,0,0,0.6)'; roundRect(1100, 74, 150, 26, 6); ctx.fill(); text('SIMULATION', 1175, 92, 13, AMBER, 900, 'center'); }
+
+function droneLight(c, dr, t) { if (!dr._screen) return; const p = dr._screen[0]; glow(c, p.x, p.y, 14 + p.s * 1.5, '255,255,255', 0.55 + 0.35 * Math.sin(t * 9)); }
+// NVG point-of-view helper
+function nvgPOV(o) {
+  drawRoadWorld({ camZ: o.camZ, yaw: o.yaw || 0, objects: o.objects || [], illum: o.illum ?? 0.85, fog: o.fog || 0 });
+  composeNVG({ gain: o.gain ?? 1, noise: o.noise ?? 0.17, post: o.post });
+}
+
+// ======================= scenes =======================
+// Shared scenario map: ROUTE COPPER local area (fields, tree lines, river + bridge choke point, village bypass)
+const ROUTEP = smoothPath([[-60, 560], [160, 520], [360, 470], [520, 430], [640, 400], [760, 360], [900, 330], [1040, 300], [1200, 250], [1360, 210]], 30);
+const MAPOPTS = { trees: [[[80, 620], [300, 560], [470, 520]], [[560, 300], [700, 280], [820, 250]], [[930, 420], [1080, 380], [1260, 330]]], river: [[700, -40], [720, 200], [700, 380], [740, 560], [720, 760]], village: [[1080, 160]] };
+const BRIDGE_D = (() => { let best = 0, bd = 1e9; for (let d = 0; d < ROUTEP.L; d += 2) { const p = ROUTEP.at(d); const e = Math.abs(p.x - 716); if (e < bd) { bd = e; best = d; } } return best; })();
+function scenarioMap(seed = 11) { terrain(seed, MAPOPTS); road(ROUTEP); const b = ROUTEP.at(BRIDGE_D); bridge(b.x, b.y, b.ang); }
+
+const SCENES = {
+  title(t, d) {
+    scenarioMap(); const lead = 760 + t * 22; convoy(ROUTEP, lead, 92, { labels: false });
+    const dr = ROUTEP.at(lead - 200); droneTop(dr.x + Math.cos(t * 0.9) * 80, dr.y - 60 + Math.sin(t * 0.9) * 40, 1.2, { shadow: 16 });
+    const a = smooth(0.4, 1.4, t) * (1 - smooth(d - 1.2, d - 0.2, t));
+    ctx.globalAlpha = a * 0.85; ctx.fillStyle = '#000'; ctx.fillRect(0, 120, W, 290); ctx.globalAlpha = 1;
+    text('TACTICAL CONVOY SIMULATION', 90, 186, 24, '#7dff8f', 800, 'left', a);
+    text('Convoy Under Threat', 86, 262, 66, '#eaffef', 900, 'left', a);
+    text('Drones · Artillery · Ambush · Decisions on today\'s battlefield', 90, 316, 24, '#c9e8cd', 700, 'left', a);
+    text('Fictional scenario for training. Unit SOP, ROE and commander\'s guidance govern.', 90, 356, 18, AMBER, 700, 'left', a);
+  },
+
+  threat(t, d) {
+    mapBG(); text('The kill chain', 90, 150, 30, '#eaffef', 800);
+    const nodes = [['FIND', 'ISR drone spots the convoy', 200], ['FIX', 'Location passed to a shooter', 640], ['STRIKE', 'Artillery or attack drone', 1080]];
+    const n = bullets().length;
+    nodes.forEach(([h, sub, x], i) => { const a = reveal(sAt(1) + i * 1.2, 0.4); ctx.globalAlpha = a; panel(x - 170, 200, 340, 150, 'rgba(40,8,8,0.85)', 'rgba(255,77,77,0.6)'); ctx.globalAlpha = 1;
+      text(h, x, 262, 34, HOSTILE, 900, 'center', a); text(sub, x, 304, 17, '#eaffef', 700, 'center', a);
+      if (i < 2) { ctx.globalAlpha = a; ctx.fillStyle = HOSTILE; ctx.beginPath(); ctx.moveTo(x + 185, 265); ctx.lineTo(x + 235, 275); ctx.lineTo(x + 185, 285); ctx.fill(); ctx.globalAlpha = 1; } });
+    droneTop(200, 234, 1.0); ctx.globalAlpha = 1;
+    tag('CAN TAKE ONLY MINUTES', 640, 400, AMBER, reveal(sAt(2), 0.4), 20);
+    const items = bullets(); items.forEach((s, i) => { const col = i % 2, row = Math.floor(i / 2); text('•  ' + s, 110 + col * 560, 460 + row * 34, 19, '#d8f5dc', 600, 'left', reveal(bulletAt(i, n), 0.4)); });
+  },
+
+  plan(t, d) { cardsScene('Plan against the threat', () => { const a = reveal(0.3);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(-560, 40); scenarioMap(3); ctx.restore(); ctx.fillStyle = '#07110a'; ctx.fillRect(620, 0, 660, H);
+    ctx.globalAlpha = a; const alt = smoothPath([[40, 600], [180, 640], [360, 600], [520, 560]], 12); ctx.strokeStyle = 'rgba(127,178,255,0.8)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 3; ctx.beginPath(); alt.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    text('ALTERNATE ROUTE', 300, 660, 13, BLUE, 900, 'center', a); rallyFlag(420, 420, 'RALLY POINT 1'); }); },
+
+  org(t, d) {
+    mapBG(); const P = makePath([[1240, 330], [40, 330]]);
+    ctx.fillStyle = '#16231a'; ctx.fillRect(0, 300, W, 60);
+    const vs = []; let x = 1200; const gap = 150 * 0 + 128;
+    CONVOY.forEach((tt, i) => { const L = VLEN[tt] * 3.2; drawVeh(tt, x, 330, 0, 3.2, {}); vs.push({ x, cx: x - L / 2, i, t: tt }); x -= gap; });
+    const n = bullets().length, sa = reveal(sAt(1), 0.5);
+    vs.forEach((v, i) => { const base = i % 2 ? Math.PI / 2 : -Math.PI / 2; ctx.globalAlpha = sa * 0.22; ctx.fillStyle = i % 2 ? BLUE : FRIEND; ctx.beginPath(); ctx.moveTo(v.cx, 330); ctx.arc(v.cx, 330, 90, base - 0.7, base + 0.7); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      text(String(i + 1), v.cx, 372, 14, '#eaffef', 900, 'center'); text(v.t === 'gun' ? 'SECURITY' : v.t === 'wrecker' ? 'RECOVERY' : v.t.toUpperCase(), v.cx, 392, 11, '#9dbba2', 800, 'center'); });
+    text('CC', vs[0].cx, 280 - 40, 15, '#eaffef', 900, 'center', reveal(sAt(0) + 0.5)); text('ACC', vs[7].cx, 280 - 40, 15, AMBER, 900, 'center', reveal(sAt(0) + 0.5));
+    text('Air guard sky sectors (alternating sides + overhead)', 640, 200, 16, '#c9e8cd', 800, 'center', sa);
+    const items = bullets(); items.forEach((s, i) => { const col = i % 2, row = Math.floor(i / 2); text('•  ' + s, 110 + col * 560, 470 + row * 34, 19, '#d8f5dc', 600, 'left', reveal(bulletAt(i, n), 0.4)); });
+  },
+
+  situation(t, d) {
+    mapBG(); simBadge();
+    const P = smoothPath([[120, 560], [300, 470], [470, 450], [640, 380], [800, 330], [960, 300], [1150, 170]], 20);
+    // overview: route, bridge, village, threats
+    ctx.fillStyle = 'rgba(18,49,74,0.9)'; ctx.fillRect(700, 110, 34, 520);
+    road(P, 10); const b = P.at(P.L * 0.52); bridge(717, b.y, 0, 50);
+    village(930, 220, 5);
+    text('LSA IRON (SP)', 120, 600, 15, FRIEND, 900, 'center'); rallyFlag(120, 570, ''); text('FSA GRANITE (RP)', 1150, 140, 15, FRIEND, 900, 'center');
+    text('ROUTE COPPER · ~40 km', 420, 420, 15, '#eaffef', 900, 'center'); text('BRIDGE', 717, b.y + 40, 12, '#9dbba2', 900, 'center'); text('VILLAGE BYPASS', 930, 280, 12, '#9dbba2', 900, 'center');
+    const a2 = reveal(sAt(2), 0.5);
+    ctx.globalAlpha = a2; ctx.strokeStyle = 'rgba(255,77,77,0.6)'; ctx.setLineDash([10, 8]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(1180, 640, 560, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    text('ENEMY ARTILLERY RANGE', 900, 560, 13, HOSTILE, 900, 'center', a2);
+    if (a2 > 0) { ctx.globalAlpha = a2; droneTop(520 + Math.cos(t) * 40, 330 + Math.sin(t) * 30, 1.0); droneTop(980 + Math.cos(t * 1.3) * 30, 420 + Math.sin(t * 1.3) * 30, 1.0); enemyPos(760, 260, 'ENY TEAM'); ctx.globalAlpha = 1; }
+    const lead = smooth(sAt(1), d, t) * P.L * 0.25; const p = P.at(lead); ctx.fillStyle = FRIEND; ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, 7); ctx.fill(); text('HAULER', p.x, p.y - 16, 12, FRIEND, 900, 'center');
+    const items = bullets(), n = items.length; panel(40, 110, 400, 40 + n * 30, 'rgba(0,0,0,0.75)');
+    items.forEach((s, i) => text('•  ' + s, 60, 140 + i * 30, 16, '#d8f5dc', 600, 'left', reveal(bulletAt(i, n), 0.4)));
+  },
+
+  movement(t, d) {
+    const camZ = 2000 + t * 9, yaw = 0.25 * Math.sin(t * 0.5);
+    nvgPOV({ camZ, yaw, objects: [{ type: 'truck', z: 2000 + t * 9 + 95, x: 1.6 }] });
+    const items = bullets(); items.forEach((s, i) => callout(s, i % 2 ? 1060 : 220, 140 + Math.floor(i / 2) * 50, i % 2 ? GREEN : '#c9e8cd', reveal(bulletAt(i, items.length), 0.4), 15));
+    simBadge();
+  },
+
+  isr(t, d) {
+    const split = sAt(2);
+    if (t < split) {
+      const camZ = 3000 + t * 9; const dz = 140 - t * 4;
+      const dr = { type: 'drone', z: camZ + dz, x: -16 + t * 1.5, alt: 24, big: 1 };
+      nvgPOV({ camZ, yaw: -0.15 + 0.1 * Math.sin(t * 0.4), objects: [dr], post: c => droneLight(c, dr, t) });
+      callout('AIR GUARD: "UAS, 10 O\'CLOCK HIGH"', 640, 100, AMBER, reveal(sAt(1), 0.3), 18);
+    } else {
+      scenarioMap(); const lt = t - split, lead = 780 + lt * 20; const vs = convoy(ROUTEP, lead, 92);
+      const c = ROUTEP.at(lead - 330); const ox = c.x + Math.cos(lt * 0.7) * 120, oy = c.y - 40 + Math.sin(lt * 0.7) * 70;
+      ctx.fillStyle = 'rgba(255,77,77,0.10)'; ctx.beginPath(); ctx.ellipse(ox + 14, oy + 22, 110, 60, 0, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,77,77,0.35)'; ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
+      droneTop(ox, oy, 1.3, { shadow: 20 }); text('ENEMY ISR UAS', ox, oy - 26, 13, HOSTILE, 900, 'center');
+      callout('SPOT REPORT → CC → HIGHER', vs[2].x, vs[2].y - 46, GREEN, reveal(split + 0.5, 0.3), 13);
+      simBadge();
+    }
+  },
+
+  attack(t, d) {
+    const split = sAt(1) + 0.5;
+    if (t < split) {
+      const camZ = 4000 + t * 11, dz = Math.max(18, 260 - t * 60);
+      const dr = { type: 'drone', z: camZ + dz, x: 20 - t * 3, alt: Math.max(3, 16 - t * 3) };
+      nvgPOV({ camZ, yaw: 0.3, objects: [dr], post: c => droneLight(c, dr, t) });
+      callout('"DRONE, DRONE, DRONE, 2 O\'CLOCK!"', 640, 100, HOSTILE, reveal(0.6, 0.2), 20);
+    } else {
+      scenarioMap(21); const lt = t - split, speedUp = 1 + smooth(0, 2, lt) * 0.6, lead = 860 + lt * 20 * speedUp;
+      const vs = convoy(ROUTEP, lead, 88 + smooth(0, 3, lt) * 22);
+      const target = vs[3]; const start = { x: target.x + 420, y: target.y + 300 }, tj = 3.0, k = clamp(lt / 4.2, 0, 1);
+      let dx = lerp(start.x, target.x + 50, k), dy = lerp(start.y, target.y + 30, k);
+      const jam = reveal(sAt(2), 0.2) > 0 && lt > tj;
+      if (jam) { const jk = clamp((lt - tj) / 1.6, 0, 1); dx += jk * 60; dy += jk * jk * 90; }
+      if (lt > 0.2) { ctx.strokeStyle = 'rgba(255,77,77,0.5)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(start.x, start.y); ctx.lineTo(dx, dy); ctx.stroke(); ctx.setLineDash([]); }
+      if (!jam || lt < tj + 1.6) droneTop(dx, dy, 1.1, { ang: Math.atan2(target.y - start.y, target.x - start.x) });
+      else impact(dx, dy, split + tj + 1.6, t, 0.6);
+      const ja = reveal(sAt(2), 0.3); if (ja > 0) { const gx = vs[0].x, gy = vs[0].y; const rk = (t * 0.8) % 1; ctx.strokeStyle = `rgba(127,178,255,${0.7 * (1 - rk) * ja})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(vs[7].x, vs[7].y, 30 + rk * 260, 0, 7); ctx.stroke(); callout('C-UAS (IF EQUIPPED, PER ROE)', vs[7].x, vs[7].y - 50, BLUE, ja, 13); }
+      callout('SPEED UP · OPEN INTERVAL · KEEP MOVING', 640, 110, GREEN, reveal(split + 0.4, 0.3), 16);
+      simBadge();
+    }
+  },
+
+  idf(t, d) {
+    const split = sAt(1);
+    if (t < split) {
+      const camZ = 5000 + t * 10;
+      nvgPOV({ camZ, objects: [], gain: 1, post: c => { const f = (tt, x) => { const a = t - tt; if (a > 0 && a < 1.2) { const p = proj(camZ, 1.6, 0, x, 120 - tt * 10, 0); glow(c, p.x, p.y - 10, 200 * (1 - a / 1.2) + 30, '255,255,255', 1); } }; f(0.8, -30); f(2.0, 18); } });
+      callout('INCOMING: IMPACTS LEFT AND RIGHT', 640, 100, HOSTILE, reveal(0.9, 0.2), 18);
+    } else {
+      scenarioMap(31); const lt = t - split, lead = 820 + lt * 24 * (1 + smooth(0, 2, lt) * 0.5);
+      const disT = sAt(3) - split; const vsPre = [];
+      const o = { disabled: lt > 2.2 ? [4] : [] , pos: {} };
+      if (lt > 2.2) { const stuck = ROUTEP.at(820 + 2.2 * 24 * 1.4 - 4 * 92); o.pos[4] = stuck; }
+      const vs = convoy(ROUTEP, lead, 92, o);
+      const base = ROUTEP.at(820 - 3.6 * 92);
+      const imps = [[-60, 70, 0.4], [40, -60, 1.0], [-20, 40, 1.7], [50, 20, 2.2], [-40, -30, 2.9], [10, 70, 3.6]];
+      imps.forEach(([dx, dy, tt]) => impact(base.x + dx, base.y + dy, split + tt, t));
+      ctx.strokeStyle = 'rgba(255,77,77,0.45)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(base.x, base.y, 120, 0, 7); ctx.stroke(); ctx.setLineDash([]); text('IMPACT AREA', base.x, base.y - 130, 13, HOSTILE, 900, 'center');
+      callout('DRIVE OUT · DON\'T STOP · REPORT', 640, 110, GREEN, reveal(split + 0.5, 0.3), 16);
+      if (lt > 2.2) callout('VEHICLE 5 DISABLED', o.pos[4].x, o.pos[4].y + 46, AMBER, 1, 13);
+      const rp = ROUTEP.at(1100); rallyFlag(rp.x, rp.y - 20, 'RALLY POINT');
+      simBadge();
+    }
+  },
+
+  ambush(t, d) {
+    const split = sAt(1);
+    const camZ = 6000 + Math.min(t, split) * 9;
+    if (t < split) {
+      nvgPOV({ camZ, objects: [], post: c => { for (let k = 0; k < 7; k++) { const ph = (t * 1.6 + k * 0.37) % 1; const a = proj(camZ, 1.6, 0, -30 + k * 3, 90 + k * 6, 1.2), b = proj(camZ, 1.6, 0, 0, 30, 1.0); const x = lerp(a.x, b.x, ph), y = lerp(a.y, b.y, ph); c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (b.x - a.x) * 0.06, y + (b.y - a.y) * 0.06); c.stroke(); } } });
+      callout('CONTACT LEFT! (ILLUSTRATIVE TRACERS)', 640, 100, HOSTILE, reveal(0.5, 0.2), 18);
+    } else {
+      scenarioMap(41); const lt = t - split;
+      const bd = BRIDGE_D, kzA = bd - 40, kzB = bd + 120;
+      const leadStop = bd + 260, s3 = sAt(3) - split;
+      const lead = Math.min(bd + 40 + lt * 30, leadStop);
+      const gaps = {}; const o = { gaps, pos: {} };
+      // vehicles 1-2 in the kill zone drive through; 3+ halt short of the kill zone
+      const vs0 = []; let pos = lead; CONVOY.forEach((tt, i) => { if (i > 0) pos -= 88; vs0.push(pos); });
+      const holdAt = kzA - 60; for (let i = 2; i < 8; i++) { const want = Math.min(vs0[i], holdAt - (i - 2) * 80); o.pos[i] = ROUTEP.at(want); }
+      const vs = convoy(ROUTEP, lead, 88, o);
+      // kill zone
+      const za = ROUTEP.at(kzA), zb = ROUTEP.at(kzB); ctx.fillStyle = 'rgba(255,77,77,0.13)'; ctx.beginPath(); ctx.ellipse((za.x + zb.x) / 2, (za.y + zb.y) / 2, Math.hypot(zb.x - za.x, zb.y - za.y) / 2 + 30, 60, Math.atan2(zb.y - za.y, zb.x - za.x), 0, 7); ctx.fill(); text('KILL ZONE', (za.x + zb.x) / 2, (za.y + zb.y) / 2 + 80, 13, HOSTILE, 900, 'center');
+      const E = [[620, 240], [680, 228], [760, 215], [820, 230]]; E.forEach(([x, y], i) => enemyPos(x, y, i === 0 ? 'ENY' : ''));
+      const fireOn = lt < s3 + 3; if (fireOn) E.forEach(([x, y], i) => fireLine(x, y, za.x + i * 30, za.y - 10, 'rgba(255,77,77,0.85)', t));
+      const sbf = reveal(sAt(2), 0.3); if (sbf > 0) { [vs[2], vs[7]].forEach((v, k) => E.slice(k, k + 3).forEach(([x, y]) => fireLine(v.x, v.y, x, y + 6, `rgba(75,227,106,${0.85 * sbf})`, t + k))); callout('SUPPORT BY FIRE (PER ROE)', vs[2].x - 40, vs[2].y + 60, GREEN, sbf, 13); }
+      callout('IN THE KILL ZONE: DRIVE THROUGH', vs[0].x, vs[0].y + 52, GREEN, reveal(split + 0.4, 0.3), 13);
+      tag('BREAK CONTACT → RALLY POINT', 640, 120, AMBER, reveal(sAt(3), 0.3), 18);
+      simBadge();
+    }
+  },
+
+  consolidate(t, d) {
+    terrain(51, { trees: [[[100, 200], [400, 160], [700, 190]]] });
+    const cx = 560, cy = 380, n = 8;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, x = cx + Math.cos(a) * 190, y = cy + Math.sin(a) * 125; drawVeh(CONVOY[i], x + Math.cos(a + Math.PI / 2) * 20, y + Math.sin(a + Math.PI / 2) * 20, a + Math.PI / 2, VPPM, {}); text(String(i + 1), x, y - 16, 12, '#c9e8cd', 900, 'center'); }
+    ctx.strokeStyle = 'rgba(75,227,106,0.5)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, 240, 170, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    text('360° SECURITY', cx, cy - 190, 14, FRIEND, 900, 'center'); rallyFlag(cx, cy + 10, 'RALLY POINT');
+    const items = bullets(); panel(860, 120, 390, 470); text('CONSOLIDATE + REORGANIZE', 880, 156, 16, GREEN, 900);
+    let yy = 196; items.forEach((s, i) => { const a = reveal(bulletAt(i, items.length), 0.4); const ls = wrap(s, 320, 18, 600); if (a > 0) { ctx.globalAlpha = a; check(892, yy - 6, 20); ctx.globalAlpha = 1; } ls.forEach((l, k) => text(l, 914, yy + k * 22, 18, '#d8f5dc', 600, 'left', a)); yy += ls.length * 22 + 16; });
+    simBadge();
+  },
+
+  lessons(t, d) { cardsScene('Lessons from today\'s battlefield', () => { const a = reveal(0.3); ctx.globalAlpha = a;
+    // clustered vs dispersed
+    panel(60, 140, 520, 180); panel(60, 350, 520, 180);
+    for (let i = 0; i < 5; i++) lmtvTop(120 + i * 30, 232 + (i % 2) * 14, 4.2, {}); ctx.strokeStyle = HOSTILE; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(160, 232, 90, 0, 7); ctx.stroke();
+    for (let i = 0; i < 5; i++) lmtvTop(140 + i * 95, 450, 4.2, {});
+    ctx.globalAlpha = 1; text('CLUSTERED = ONE TARGET', 420, 240, 16, HOSTILE, 900, 'center', a); text('DISPERSED = MANY HARD TARGETS', 330, 510, 16, GREEN, 900, 'center', a); }); },
+
+  matrix(t, d) {
+    mapBG(); text('Threat matrix', 70, 150, 28, '#eaffef', 800);
+    const cols = ['', 'AVOID', 'DETECT', 'REACT', 'RECOVER'], rows = SC.rows || MATRIX;
+    const x0 = 60, y0 = 180, cw = [190, 250, 240, 260, 220], rh = 84;
+    let x = x0; cols.forEach((c, j) => { text(c, x + cw[j] / 2, y0 + 24, 16, j ? GREEN : '#9dbba2', 900, 'center'); x += cw[j]; });
+    rows.forEach((r, i) => { const a = reveal(bulletAt(i, rows.length), 0.4), y = y0 + 44 + i * rh; ctx.globalAlpha = a; ctx.fillStyle = i % 2 ? 'rgba(93,255,122,0.05)' : 'rgba(93,255,122,0.09)'; ctx.fillRect(x0, y, cw.reduce((p, q) => p + q, 0), rh - 6); ctx.globalAlpha = 1;
+      let xx = x0; r.forEach((cell, j) => { const ls = wrap(cell, cw[j] - 20, j ? 15 : 17, j ? 600 : 800); ls.forEach((l, k) => text(l, xx + (j ? 12 : cw[j] / 2), y + 26 + k * 19 - (ls.length - 1) * 4, j ? 15 : 17, j ? '#d8f5dc' : AMBER, j ? 600 : 900, j ? 'left' : 'center', a)); xx += cw[j]; }); });
+  },
+
+  decision(t, d) {
+    mapBG(); const sc = SC, revealT = sStart(1), shown = t >= revealT - 0.1;
+    ctx.fillStyle = 'rgba(255,191,60,0.12)'; ctx.fillRect(0, 70, W, 46); text(`DECISION POINT ${sc.dnum}`, 640, 102, 22, AMBER, 900, 'center');
+    panel(50, 130, 1180, 430);
+    let y = 176; wrap(sc.prompt, 1100, 24, 700).forEach(l => { text(l, 80, y, 24, '#eaffef', 700); y += 32; }); y += 16;
+    sc.options.forEach((c, i) => { const L = 'ABC'[i], ok = L === sc.recommended; const ls = wrap(`${L}.  ${c}`, 1060, 21, 600);
+      if (shown && ok) { ctx.fillStyle = 'rgba(93,255,122,0.16)'; roundRect(76, y - 26, 1128, ls.length * 28 + 12, 6); ctx.fill(); ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.stroke(); }
+      if (shown && !ok) ctx.globalAlpha = 0.45;
+      ls.forEach((l, k) => text(l, 96, y + k * 28, 21, shown && ok ? '#eaffef' : '#c9e8cd', shown && ok ? 800 : 600)); ctx.globalAlpha = 1; y += ls.length * 28 + 14; });
+    if (shown) { const a = reveal(revealT + 0.4, 0.4); y += 6; (sc.why || []).forEach((w, i) => { const ls = wrap(w, 1020, 18, 600); ls.forEach((l, k) => text((k ? '    ' : '✓  ') + l, 100, y + k * 22, 18, GREEN, 700, 'left', reveal(revealT + 0.6 + i * 0.6, 0.3))); y += ls.length * 22 + 6; }); }
+    if (!shown && t > sEnd(0)) { const k = clamp((t - sEnd(0)) / (revealT - sEnd(0)), 0, 1), cx = 1170, cy = 520;
+      ctx.strokeStyle = '#1c3b24'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, 30, 0, 7); ctx.stroke(); ctx.strokeStyle = AMBER; ctx.beginPath(); ctx.arc(cx, cy, 30, -Math.PI / 2, -Math.PI / 2 + (1 - k) * Math.PI * 2); ctx.stroke();
+      text(String(Math.ceil((1 - k) * (revealT - sEnd(0)))), cx, cy + 10, 26, AMBER, 900, 'center'); text('YOUR CALL', cx, cy - 44, 13, AMBER, 900, 'center'); }
+    if (shown) tag(`RECOMMENDED: ${sc.recommended}`, 1090, 540, GREEN, reveal(revealT, 0.25), 17);
+  },
+
+  quizintro(t, d) { mapBG(); const a = reveal(0.3, 0.6); text('KNOWLEDGE CHECK', 640, 280, 56, GREEN, 900, 'center', a); text('Convoy Under Threat', 640, 340, 24, '#c9e8cd', 700, 'center', a); text('Answer before the reveal · pause the video if you need more time', 640, 400, 18, '#9dbba2', 600, 'center', reveal(1.4)); },
+
+  quiz(t, d) {
+    mapBG(); const sc = SC, revealT = sStart(1), shown = t >= revealT - 0.1;
+    panel(50, 100, 1180, 470); text(`QUESTION ${sc.num} OF ${sc.of}`, 80, 140, 16, GREEN, 900);
+    let y = 186; wrap(sc.question, 1100, 26, 700).forEach(l => { text(l, 80, y, 26, '#eaffef', 700); y += 34; }); y += 18;
+    sc.choices.forEach((c, i) => { const L = 'ABCD'[i], ok = L === sc.answer; const ls = wrap(`${L}.  ${c}`, 1040, 22, 500);
+      if (shown && ok) { ctx.fillStyle = 'rgba(93,255,122,0.16)'; roundRect(76, y - 27, 1110, ls.length * 30 + 12, 6); ctx.fill(); ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.stroke(); }
+      ls.forEach((l, k) => text(l, 96, y + k * 30, 22, shown && ok ? '#eaffef' : '#c9e8cd', shown && ok ? 800 : 500)); y += ls.length * 30 + 16; });
+    if (!shown && t > sEnd(0)) { const k = clamp((t - sEnd(0)) / (revealT - sEnd(0)), 0, 1), cx = 1170, cy = 520; ctx.strokeStyle = '#1c3b24'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, 30, 0, 7); ctx.stroke(); ctx.strokeStyle = AMBER; ctx.beginPath(); ctx.arc(cx, cy, 30, -Math.PI / 2, -Math.PI / 2 + (1 - k) * Math.PI * 2); ctx.stroke(); text(String(Math.ceil((1 - k) * (revealT - sEnd(0)))), cx, cy + 10, 26, AMBER, 900, 'center'); }
+    if (shown) tag(`ANSWER: ${sc.answer}`, 1090, 528, GREEN, reveal(revealT, 0.25), 18);
+  },
+
+  summary(t, d) {
+    mapBG(); const items = bullets(), n = items.length; panel(60, 80, 1160, 560); text('CONVOY UNDER THREAT', 90, 138, 32, GREEN, 900);
+    items.forEach((s, i) => { const col = i < Math.ceil(n / 2) ? 0 : 1, row = col ? i - Math.ceil(n / 2) : i; const x = 100 + col * 560, y = 200 + row * 64; const a = reveal(bulletAt(i, n), 0.35); if (a > 0) { ctx.globalAlpha = a; check(x + 8, y - 9, 28); ctx.globalAlpha = 1; } wrap(s, 480, 21, 600).forEach((l, k) => text(l, x + 40, y + k * 24, 21, '#eaffef', 600, 'left', a)); });
+  },
+
+  end(t, d) {
+    scenarioMap(61); convoy(ROUTEP, 760 + t * 20, 92, { labels: false }); ctx.globalAlpha = 0.78; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    const a = reveal(0.3, 0.8) * (1 - smooth(d - 1.5, d, t));
+    text('Disperse. Keep moving. Report. Bring everyone home.', 640, 220, 36, '#eaffef', 800, 'center', a);
+    bullets().forEach((s, i) => text(s, 640, 290 + i * 32, 18, '#c9e8cd', 500, 'center', a * reveal(1.0 + i * 0.3)));
+    text('Fictional training scenario. Always follow current doctrine, your unit SOP, the ROE and your commander\'s guidance.', 640, 500, 15, '#7f9a84', 500, 'center', a * reveal(2.5));
+  },
+
+  cards(t, d) { cardsScene(SC.title); },
+};
+let MATRIX = window.TIMELINE.matrix || [];
+startPlayer();
+</script>
+</body>
+</html>

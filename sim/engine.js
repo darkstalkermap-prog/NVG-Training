@@ -118,6 +118,12 @@ function drawRoadWorld(o) {
     } else if (p.type === 'cone') {
       g.fillStyle = gray(0.55 * il + 0.1); g.beginPath(); g.moveTo(b.x - 0.18 * s, b.y); g.lineTo(b.x, b.y - 0.7 * s); g.lineTo(b.x + 0.18 * s, b.y); g.fill();
       g.fillStyle = gray(0.9); g.fillRect(b.x - 0.08 * s, b.y - 0.42 * s, 0.16 * s, Math.max(1, 0.08 * s));
+    } else if (p.type === 'drone') {               // small quadcopter silhouette at altitude p.alt (m)
+      const q = proj(camZ, laneX, yaw, p.x, z, p.alt || 40), sz = Math.max(4, 1.4 * q.s);
+      g.strokeStyle = gray(0.06); g.lineWidth = Math.max(1.5, sz * 0.18); g.beginPath(); g.moveTo(q.x - sz, q.y - sz * 0.25); g.lineTo(q.x + sz, q.y + sz * 0.25); g.moveTo(q.x - sz, q.y + sz * 0.25); g.lineTo(q.x + sz, q.y - sz * 0.25); g.stroke();
+      g.fillStyle = gray(0.05); g.fillRect(q.x - sz * 0.3, q.y - sz * 0.18, sz * 0.6, sz * 0.36);
+      for (const dx of [-1, 1]) { g.beginPath(); g.ellipse(q.x + dx * sz, q.y, sz * 0.45, sz * 0.12, 0, 0, 7); g.fill(); }
+      p._screen = [{ x: q.x, y: q.y, s: sz }];
     } else if (p.type === 'ditch') {
       const w = (p.w || 6) * s, d = 1.4 * s; g.fillStyle = gray(p.lum ?? 0.05); g.beginPath(); g.ellipse(b.x, b.y, w / 2, Math.max(2, d * 0.25), 0, 0, 7); g.fill();
     }
